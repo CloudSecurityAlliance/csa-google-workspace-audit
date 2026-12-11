@@ -99,6 +99,7 @@ guarantee an MCP client does, and so that failures are legible rather than 403s.
 | `docs/GOOGLE-SIDE-SETUP.md` | The operator's half: the four Google-side controls, and key custody |
 | `docs/OFFICIAL-MCP-SERVERS.md` | **Does Google already ship this?** Probed 2026-09-16: 8 first-party MCP servers exist, none touch the admin surface |
 | `DECISIONS-ADR.md` | Decision log index; entries in `DECISIONS-ADR/` |
+| `WAITING-FOR.md` | What the project is blocked on: the build waits for a basic MCP Factory |
 | `scripts/fetch_specs.sh` | Re-fetches `specs/` |
 | `scripts/inventory.py` | Regenerates the inventory and the catalogue |
 | `scripts/scope_allowlist.py` | Regenerates the allowlist |

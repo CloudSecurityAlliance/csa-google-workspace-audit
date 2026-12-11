@@ -27,6 +27,8 @@ Created 2026-09-16.
 
 ## Build
 
+- [ ] **Waiting for a basic MCP Factory for third-party APIs** before building:
+  [`WAITING-FOR.md`](WAITING-FOR.md) WF-001. Implementing the methods (the next item) waits with it.
 - [ ] **Implement the 260 methods reachable with a `.readonly` scope.** None are built. Ordering and
   rationale in [`GOALS.md`](GOALS.md).
 - [ ] **Probe the 12 methods for which Discovery declares no scope.** Probe before assuming either way.
