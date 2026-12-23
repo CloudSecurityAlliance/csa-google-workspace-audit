@@ -1,12 +1,5 @@
 # csa-google-workspace-audit
 
-```
-project_tracker_base: CINO Project Tracker:appf7fRQUvY9Iy7sL
-project_tracker_table: Projects:tblchmbxSAavvJKaY
-project_tracker_record: csa-google-workspace-audit:recdsjRkPxCu535h2
-project_source: github:CloudSecurityAlliance-Internal/CINO-Projects/projects/CloudSecurityAlliance/csa-google-workspace-audit
-```
-
 A Python library and local stdio MCP server for **read-only auditing of a Google Workspace
 tenant** — who exists, who is privileged, what is shared with whom, who can read whose mail, and
 what happened.
@@ -19,14 +12,14 @@ Not affiliated with or endorsed by Google. Google and Google Workspace are trade
 
 ## Scope
 
-**718 methods across 26 Workspace APIs.** 394 of them mutate and **will never be implemented**.
+**720 methods across 26 Workspace APIs.** 395 of them mutate and **will never be implemented**.
 
 | Class | Methods | Disposition |
 |---|---:|---|
-| Reachable with a `.readonly` scope | 260 | Implement |
+| Reachable with a `.readonly` scope | 264 | Implement |
 | A read that needs a write-capable scope | 52 | Decide per case; 24 are Cloud Search, excluded |
-| No scope declared in Discovery | 12 | Probe first |
-| Mutating | 394 | **Never implement** |
+| No scope declared in Discovery | 9 | Probe first |
+| Mutating | 395 | **Never implement** |
 
 Full per-API table and tiers: [`analysis/API-SURFACE.md`](analysis/API-SURFACE.md).
 
@@ -77,13 +70,14 @@ guarantee an MCP client does, and so that failures are legible rather than 403s.
   two-step verification** domain-wide. Alert Center reads require `apps.alerts`, which can
   **delete alerts**. Also `apps.groups.settings` and `apps.licensing`. Current recommendation is
   to omit all four and add back only by written decision. ([§3](analysis/API-SURFACE.md))
-- **Gmail is clean.** `gmail.readonly` reaches `settings.filters.list`,
+- **Gmail can be audited read-only.** `gmail.readonly` reaches `settings.filters.list`,
   `settings.delegates.list`, `settings.forwardingAddresses.list` and `getAutoForwarding` — so the
   canonical mailbox-persistence audit is fully answerable read-only.
 - **Cloud Search contributes 24 of the 52 read-traps by itself** and is excluded.
-- **Reading Gmail settings costs domain-wide mailbox read.** The narrowest read-only scope
-  reaching `settings.filters.list` is `gmail.readonly`, which also reads every message body in
-  every mailbox; the alternative, `gmail.settings.basic`, can *write* filters. So the
+- **Reading most Gmail settings costs domain-wide mailbox read.** The only read-only scope reaching
+  delegates, forwarding addresses and auto-forwarding is `gmail.readonly`, which also reads every message
+  body in every mailbox; the alternatives can write. Filters alone now have
+  `gmail.settings.filters.readonly` ([§12](analysis/API-SURFACE.md)). So the
   mailbox-persistence audit and the mail-flow log are separable decisions — the latter needs no
   Gmail scope at all. ([§10](analysis/API-SURFACE.md))
 
@@ -91,22 +85,23 @@ guarantee an MCP client does, and so that failures are legible rather than 403s.
 
 | Path | What |
 |---|---|
-| `specs/` | 26 upstream Discovery snapshots + `PROVENANCE.md` (URLs, revisions, raw + canonical sha256, bytes) |
+| `specs/` | 26 upstream Discovery snapshots + `PROVENANCE.md` (URLs, revisions, review dates, digests) and `sources.json` (the same, for the tool) |
 | `analysis/API-SURFACE.md` | **Start here.** The enumeration, the tiers, the four findings |
-| `analysis/operation-inventory.csv` | 718 rows, one per method, with scopes and classification |
-| `analysis/scope-catalogue.csv` | 175 scopes, each flagged read-only or not |
+| `analysis/operation-inventory.csv` | 720 rows, one per method, with scopes and classification |
+| `analysis/scope-catalogue.csv` | 192 scopes, each flagged read-only or not |
 | `analysis/dwd-scope-allowlist.txt` | **Generated.** Paste into the Admin console |
 | `docs/GOOGLE-SIDE-SETUP.md` | The operator's half: the four Google-side controls, and key custody |
 | `docs/OFFICIAL-MCP-SERVERS.md` | **Does Google already ship this?** Probed 2026-09-16: 8 first-party MCP servers exist, none touch the admin surface |
 | `DECISIONS-ADR.md` | Decision log index; entries in `DECISIONS-ADR/` |
 | `WAITING-FOR.md` | What the project is blocked on: the build waits for a basic MCP Factory |
-| `scripts/fetch_specs.sh` | Re-fetches `specs/` |
+| `scripts/api_review.py` | Compares `specs/` with what Google serves now, and re-pins it once reviewed |
 | `scripts/inventory.py` | Regenerates the inventory and the catalogue |
 | `scripts/scope_allowlist.py` | Regenerates the allowlist |
 | `scripts/check_doc_claims.py` | Asserts every count in the prose still matches the generated data |
 
 ```bash
-./scripts/fetch_specs.sh && python3 scripts/inventory.py && python3 scripts/scope_allowlist.py
+python3 scripts/api_review.py check      # then the `update` line it prints
+python3 scripts/inventory.py && python3 scripts/scope_allowlist.py
 python3 scripts/check_doc_claims.py   # run before committing prose
 ```
 
@@ -118,7 +113,7 @@ python3 scripts/check_doc_claims.py   # run before committing prose
   and the event parameter names, which Discovery types generically.
 - **Admin roles assigned directly to a service account**, removing impersonation from the Admin
   SDK path. Believed to exist; not probed.
-- **12 methods declare no scope** in Discovery and need a live call.
+- **9 read methods declare no scope** in Discovery and need a live call.
 
 ## License
 

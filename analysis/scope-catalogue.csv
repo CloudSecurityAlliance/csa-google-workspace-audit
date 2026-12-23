@@ -53,6 +53,7 @@ https://www.googleapis.com/auth/calendar.events.public.readonly,calendar:v3,True
 https://www.googleapis.com/auth/calendar.events.readonly,calendar:v3,True,View events on all your calendars
 https://www.googleapis.com/auth/calendar.freebusy,calendar:v3,False,View your availability in your calendars
 https://www.googleapis.com/auth/calendar.readonly,calendar:v3,True,See and download any calendar you can access using your Google Calendar
+https://www.googleapis.com/auth/calendar.settings,calendar:v3,False,View and edit your Calendar settings
 https://www.googleapis.com/auth/calendar.settings.readonly,calendar:v3,True,View your Calendar settings
 https://www.googleapis.com/auth/chat.app.all.memberships.readonly,workspaceevents:v1,True,"On their own behalf, apps in Google Chat can see all members in Google Chat spaces and conversations throughout your Workspace organization, even when the Chat app isn't a member"
 https://www.googleapis.com/auth/chat.app.all.messages.readonly,workspaceevents:v1,True,"On their own behalf, apps in Google Chat can see all messages and reactions throughout your Workspace organization, even when the Chat app isn't a member of a space or conversation"
@@ -66,7 +67,7 @@ https://www.googleapis.com/auth/chat.app.spaces.readonly,workspaceevents:v1,True
 https://www.googleapis.com/auth/chat.bot,workspaceevents:v1,False,Private Service: https://www.googleapis.com/auth/chat.bot
 https://www.googleapis.com/auth/chat.memberships,workspaceevents:v1,False,"See, add, update, and remove members from conversations and spaces in Google Chat"
 https://www.googleapis.com/auth/chat.memberships.readonly,workspaceevents:v1,True,View members in Google Chat conversations.
-https://www.googleapis.com/auth/chat.messages,workspaceevents:v1,False,"See, compose, send, update, and delete messages as well as their message content; add, see, and delete reactions to messages."
+https://www.googleapis.com/auth/chat.messages,workspaceevents:v1,False,"See, compose, send, update, and delete messages, their content, and attached cards; add, see, and delete reactions to messages."
 https://www.googleapis.com/auth/chat.messages.reactions,workspaceevents:v1,False,"See, add, and delete reactions as well as their reaction content to messages in Google Chat"
 https://www.googleapis.com/auth/chat.messages.reactions.readonly,workspaceevents:v1,True,View reactions as well as their reaction content to messages in Google Chat
 https://www.googleapis.com/auth/chat.messages.readonly,workspaceevents:v1,True,See messages as well as their reactions and message content in Google Chat
@@ -77,6 +78,10 @@ https://www.googleapis.com/auth/chat.users.availability.readonly,workspaceevents
 https://www.googleapis.com/auth/chat.users.readstate,workspaceevents:v1,False,View and modify last read time for Google Chat conversations
 https://www.googleapis.com/auth/chat.users.readstate.readonly,workspaceevents:v1,True,View last read time for Google Chat conversations
 https://www.googleapis.com/auth/chrome.management.appdetails.readonly,chromemanagement:v1,True,See detailed information about apps installed on Chrome browsers and devices managed by your organization
+https://www.googleapis.com/auth/chrome.management.browsers,chromemanagement:v1,False,"See, edit, delete, and take other necessary actions on Chrome browsers managed by your organization"
+https://www.googleapis.com/auth/chrome.management.browsers.readonly,chromemanagement:v1,True,See Chrome browsers managed by your organization
+https://www.googleapis.com/auth/chrome.management.enrollmenttokens,chromemanagement:v1,False,"See, edit, revoke, and take other necessary actions on Chrome enrollment tokens managed by your organization"
+https://www.googleapis.com/auth/chrome.management.enrollmenttokens.readonly,chromemanagement:v1,True,See Chrome enrollment tokens managed by your organization
 https://www.googleapis.com/auth/chrome.management.policy,chromepolicy:v1,False,"See, edit, create or delete policies applied to ChromeOS and Chrome Browsers managed within your organization"
 https://www.googleapis.com/auth/chrome.management.policy.readonly,chromepolicy:v1,True,See policies applied to ChromeOS and Chrome Browsers managed within your organization
 https://www.googleapis.com/auth/chrome.management.profiles,chromemanagement:v1,False,"See, edit, delete, and take other necessary actions on Chrome browser profiles managed by your organization"
@@ -136,13 +141,25 @@ https://www.googleapis.com/auth/gmail.addons.current.message.action,gmail:v1,Fal
 https://www.googleapis.com/auth/gmail.addons.current.message.metadata,gmail:v1,False,View your email message metadata when the add-on is running
 https://www.googleapis.com/auth/gmail.addons.current.message.readonly,gmail:v1,True,View your email messages when the add-on is running
 https://www.googleapis.com/auth/gmail.compose,gmail:v1,False,Manage drafts and send emails
+https://www.googleapis.com/auth/gmail.drafts,gmail:v1,False,"Read, compose, send, update, and permanently delete your draft emails"
+https://www.googleapis.com/auth/gmail.drafts.create,gmail:v1,False,Compose new draft emails
+https://www.googleapis.com/auth/gmail.drafts.readonly,gmail:v1,True,Read your draft emails
 https://www.googleapis.com/auth/gmail.insert,gmail:v1,False,Add emails into your Gmail mailbox
 https://www.googleapis.com/auth/gmail.labels,gmail:v1,False,See and edit your email labels
+https://www.googleapis.com/auth/gmail.labels.create,gmail:v1,False,Create new email labels
+https://www.googleapis.com/auth/gmail.labels.readonly,gmail:v1,True,Read your email labels
+https://www.googleapis.com/auth/gmail.messages,gmail:v1,False,"Read, update, and permanently delete all your emails"
+https://www.googleapis.com/auth/gmail.messages.delete,gmail:v1,False,Permanently delete all your emails
+https://www.googleapis.com/auth/gmail.messages.modify,gmail:v1,False,Update but not delete your emails
+https://www.googleapis.com/auth/gmail.messages.readonly,gmail:v1,True,Read your emails
 https://www.googleapis.com/auth/gmail.metadata,gmail:v1,False,"View your email message metadata such as labels and headers, but not the email body"
 https://www.googleapis.com/auth/gmail.modify,gmail:v1,False,"Read, compose, and send emails from your Gmail account"
 https://www.googleapis.com/auth/gmail.readonly,gmail:v1,True,View your email messages and settings
 https://www.googleapis.com/auth/gmail.send,gmail:v1,False,Send email on your behalf
+https://www.googleapis.com/auth/gmail.send.self,gmail:v1,False,Send email to yourself
 https://www.googleapis.com/auth/gmail.settings.basic,gmail:v1,False,"See, edit, create, or change your email settings and filters in Gmail"
+https://www.googleapis.com/auth/gmail.settings.filters,gmail:v1,False,"Read, create, and delete your filters"
+https://www.googleapis.com/auth/gmail.settings.filters.readonly,gmail:v1,True,Read your filters
 https://www.googleapis.com/auth/gmail.settings.sharing,gmail:v1,False,"Manage your sensitive mail settings, including who can manage your mail"
 https://www.googleapis.com/auth/groups,script:v1,False,View and manage your Google Groups
 https://www.googleapis.com/auth/keep,keep:v1,False,"See, edit, create and permanently delete all your Google Keep data"
