@@ -45,7 +45,7 @@ The phase-1 allowlist is 34 scopes, every one `.readonly`, each with a recorded 
 
 | Gap | Status | Owner |
 |---|---|---|
-| **No branch protection, no required CI gates.** Public since 2026-09-15 with none of `PUBLIC-GITHUB-REPO-STANDARDS.md` applied | Open — tracked in `TODO.md` | Kurt Seifried |
+| **No branch protection, no required CI gates.** Public since 2026-09-15 with most of `PUBLIC-GITHUB-REPO-STANDARDS.md` not applied | Open — tracked in `TODO.md` | Kurt Seifried |
 | **Allowlist drift is undetectable from here.** The live allowlist lives in the Google admin console; nothing in this repo can compare it to the documented one | Open — no mechanism designed | Kurt Seifried |
 | **Some allowlisted `.readonly` scopes are accepted by calls that change things,** mostly change notifications; one creates and deletes telemetry notification configurations | Open — [#13](https://github.com/CloudSecurityAlliance/csa-google-workspace-audit/issues/13) | Kurt Seifried |
 | **One reviewer for allowlist changes.** A super-admin change with a single approver | Open | Kurt Seifried |

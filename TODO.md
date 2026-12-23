@@ -32,7 +32,7 @@ Created 2026-09-16.
   [`WAITING-FOR.md`](WAITING-FOR.md) WF-001. Implementing the methods (the next item) waits with it.
 - [ ] **Implement the 264 methods reachable with a `.readonly` scope.** None are built. Ordering and
   rationale in [`GOALS.md`](GOALS.md).
-- [ ] **Probe the 9 methods for which Discovery declares no scope.** Probe before assuming either way.
+- [ ] **Probe the 9 read methods for which Discovery declares no scope.** Probe before assuming either way.
 - [ ] **Decide the 52 case-by-case methods** — reads that require a write-capable scope. 24 are Cloud
   Search and already excluded; the rest need a per-case decision and the default is no.
 

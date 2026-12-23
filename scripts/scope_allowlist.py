@@ -10,7 +10,7 @@ generated from the Discovery data rather than typed by hand. Two lists are produ
 because they answer different questions:
 
   candidate  every read-only scope that any in-scope read method accepts
-  cover      a greedy minimal set covering the same methods
+  cover      the approved scopes, in greedy order, and how many of those methods each adds
 
 `cover` is minimal by COUNT, not by PRIVILEGE - greedy prefers the scope that covers
 most methods, which is the broad one. Narrowing (e.g. drive.metadata.readonly instead

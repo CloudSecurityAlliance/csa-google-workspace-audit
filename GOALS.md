@@ -44,7 +44,7 @@ Everything below follows from that.
 | **Read-only by construction, not by policy** | The 395 mutating methods are absent from the client, not gated in it. There is no write path to disable, no gate to misconfigure, and no wrapper to bypass |
 | **The allowlist stays minimal and justified** | Every scope on the phase-1 allowlist is `.readonly` and has a recorded reason. 34 today. A scope is added by ADR or not at all |
 | **Implement the 264 reachable methods** | The methods reachable with a `.readonly` scope, as classified in [`analysis/API-SURFACE.md`](analysis/API-SURFACE.md). None are built yet |
-| **Probe the 9 with no declared scope** | Discovery declares no scope for nine methods. Probe before assuming either way |
+| **Probe the 9 reads with no declared scope** | Discovery declares no scope for nine read methods. Probe before assuming either way |
 | **A second pair of eyes on the allowlist** | The allowlist is a Workspace super-admin change and a single reviewer is the wrong number for it |
 
 ## Medium-term
@@ -56,7 +56,7 @@ Everything below follows from that.
   off two-step verification domain-wide*. Alert Center reads require `apps.alerts`, which can delete
   alerts. Also `apps.groups.settings` and `apps.licensing`. Where a read is only purchasable with
   write authority, the honest answer may be not to offer the read.
-- **Apply `PUBLIC-GITHUB-REPO-STANDARDS.md`.** Public since 2026-09-15 with none of it configured —
+- **Apply `PUBLIC-GITHUB-REPO-STANDARDS.md`.** Public since 2026-09-15 and mostly not configured:
   no branch protection, no required CI gates.
 - **Decide vendored versus fetched Discovery snapshots.** ~5 MB of Google's own specs live in
   `specs/`. They are upstream artifacts and they drift.

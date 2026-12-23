@@ -44,7 +44,7 @@ The raw sha256 stays recorded because it identifies the exact bytes committed he
 ## Change log
 
 - **2026-12-22** (2026-12-23 UTC, as in the table below) — Re-pinned all 26 after review. 718 to 720 methods: Chrome Management +10, Workspace
-  Events −8. Gmail and Calendar gained narrower scopes on 34 methods. No method changed class.
+  Events −8. 34 Gmail and Calendar methods accept different scopes, nearly all of them added narrower ones. No method changed class.
   `READ_SAFE` 260 to 264, `READ_NO_SCOPE` 12 to 9, `MUTATING` 394 to 395, scope catalogue 175 to 192.
   The allowlist is unchanged at 34. Details in `analysis/API-SURFACE.md` §12.
 - **2026-09-16** — Re-fetched all 26. **23 revisions moved**; 3 were unchanged. **9 methods were
