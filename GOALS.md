@@ -57,7 +57,7 @@ Everything below follows from that.
   alerts. Also `apps.groups.settings` and `apps.licensing`. Where a read is only purchasable with
   write authority, the honest answer may be not to offer the read.
 - **Apply `PUBLIC-GITHUB-REPO-STANDARDS.md`.** Public since 2026-09-15 with none of it configured —
-  no branch protection, no required CI gates, no SHA-pinned actions.
+  no branch protection, no required CI gates.
 - **Decide vendored versus fetched Discovery snapshots.** ~5 MB of Google's own specs live in
   `specs/`. They are upstream artifacts and they drift.
 

@@ -45,10 +45,11 @@ The phase-1 allowlist is 34 scopes, every one `.readonly`, each with a recorded 
 
 | Gap | Status | Owner |
 |---|---|---|
-| **No branch protection, no required CI gates, no SHA-pinned actions.** Public since 2026-09-15 with none of `PUBLIC-GITHUB-REPO-STANDARDS.md` applied | Open — tracked in `TODO.md` | Kurt Seifried |
+| **No branch protection, no required CI gates.** Public since 2026-09-15 with none of `PUBLIC-GITHUB-REPO-STANDARDS.md` applied | Open — tracked in `TODO.md` | Kurt Seifried |
 | **Allowlist drift is undetectable from here.** The live allowlist lives in the Google admin console; nothing in this repo can compare it to the documented one | Open — no mechanism designed | Kurt Seifried |
+| **Some allowlisted `.readonly` scopes are accepted by calls that change things,** mostly change notifications; one creates and deletes telemetry notification configurations | Open — [#13](https://github.com/CloudSecurityAlliance/csa-google-workspace-audit/issues/13) | Kurt Seifried |
 | **One reviewer for allowlist changes.** A super-admin change with a single approver | Open | Kurt Seifried |
-| **The classification is a point-in-time snapshot.** 720 methods classified on one date; a method that becomes mutating is invisible until re-probed | Open — [CINO-PE #49](https://github.com/CloudSecurityAlliance-Internal/CINO-Engineering/issues/49) | Kurt Seifried |
+| **The classification is a point-in-time snapshot.** 720 methods classified on one date; a weekly check now reports what Google's documents change, but the classification still has to be rerun | Partly closed 2026-12-22 (#12) | Kurt Seifried |
 | **Four APIs have no read-only scope at all.** Reading third-party OAuth grants needs the scope that disables two-step verification domain-wide | Accepted — those reads are not offered | Kurt Seifried |
 
 ## Data classification

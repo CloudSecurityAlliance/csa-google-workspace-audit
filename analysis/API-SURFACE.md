@@ -127,8 +127,11 @@ excluding it removes nearly half the problem for no loss.
 ## 6. Finding 4 — 9 methods declare no scope in Discovery
 
 `chromemanagement.customers.connectorConfigs.{get,list}` ·
-`chromemanagement.customers.certificateProvisioningProcesses.*` ·
-`chromemanagement.operations.list` · `chromemanagement.customers.getSubscriptionInfo` · `cloudidentity.customers.userinvitations.{get,list,isInvitableUser}`
+`chromemanagement.customers.certificateProvisioningProcesses.{get,operations.get}` ·
+`chromemanagement.operations.list` · `chromemanagement.customers.getSubscriptionInfo` ·
+`cloudidentity.customers.userinvitations.{get,list,isInvitableUser}`
+
+Those are the reads. Eleven mutating methods declare none either, and are not to be probed.
 
 An absent `scopes` array means the snapshot cannot tell us what these need. Per the house rule
 that a probe beats documentation, these get a live call before any of them is implemented.
@@ -162,7 +165,7 @@ done yet.**
 ## 9. Mail flow — `reports.activities.list(applicationName="gmail")`
 
 **Corrects an earlier claim in this document that Gmail log events are absent from the Reports
-API. They are not.** `gmail` is one of 41 values in the `applicationName` enum of
+API. They are not.** `gmail` is one of 42 values in the `applicationName` enum of
 `activities.list` — though notably *not* one of the 22 accepted by `activities.watch`, so this
 feed is pollable but not subscribable.
 
@@ -257,16 +260,16 @@ Second comparison, **2026-12-22**, against the 2026-09-16 pins: 718 methods to 7
 
 - **Gmail filters can now be read without reading mail.** `gmail.settings.filters.readonly` is new and
   reaches `settings.filters.list` and `.get` only. [ADR-001](../DECISIONS-ADR/ADR-001.md) deferred Gmail
-  partly because no such scope existed. Forwarding addresses, delegates, send-as and auto-forwarding
-  still need `gmail.readonly` or `gmail.settings.basic`. Gmail stays deferred until an ADR says otherwise.
+  partly because no such scope existed. For forwarding addresses, delegates, send-as and
+  auto-forwarding, `gmail.readonly` is still the only read-only scope. Gmail stays deferred until an ADR says otherwise.
 - **Chrome Management gained 10 methods.** Four are reads of managed browsers and enrollment tokens, under
-  two new read-only scopes. Both scopes are **held off the allowlist** (`HELD` in
-  `scripts/scope_allowlist.py`), because a scope is added by ADR or not at all. `getSubscriptionInfo`
+  two new read-only scopes. Both scopes are **held off the allowlist** (`APPROVED` in
+  `scripts/scope_allowlist.py` names the 34), because a scope is added by ADR or not at all. `getSubscriptionInfo`
   declares no scope.
-- **Workspace Events lost 8 methods:** all of `tasks.*`, and `message.stream`. This is the first time
-  Google has withdrawn anything we had classified.
-- **34 existing Gmail and Calendar methods accept different scopes.** 31 only gained narrower ones. Three
-  draft methods (`send`, `update`, `delete`) no longer accept an add-on scope we never used. No method
+- **Workspace Events lost 8 methods from its document:** all of `tasks.*`, and `message.stream`. This is the
+  first time anything we had classified has gone. Whether the endpoints still answer was not checked.
+- **34 existing Gmail and Calendar methods accept different scopes.** 31 only gained narrower ones. `drafts.update`
+  and `drafts.delete` gained some and lost an add-on scope we never used; `drafts.send` only lost it. No method
   changed class.
 
 The phase-1 allowlist is still the same 34 scopes. Of the 264 `READ_SAFE` methods, the four new Chrome

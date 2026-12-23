@@ -9,7 +9,7 @@ Created 2026-09-16.
 
 - [ ] **Apply [`PUBLIC-GITHUB-REPO-STANDARDS.md`](https://github.com/CloudSecurityAlliance-Internal/CINO-Engineering/blob/main/PUBLIC-GITHUB-REPO-STANDARDS.md).**
   This repository went public on 2026-09-15 with none of it configured: no branch protection, no
-  required CI gates, no SHA-pinned actions. It has no CI at all yet.
+  required CI gates. Its only workflow is the weekly API document check, whose actions are pinned by SHA.
 - [ ] **Decide vendored versus fetched Discovery snapshots.** ~5 MB of Google's own specs live in
   `specs/`. They are upstream artifacts and they drift. Wants an ADR either way.
 

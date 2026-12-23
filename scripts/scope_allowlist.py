@@ -38,20 +38,53 @@ IN_SCOPE = {
 # visible edit rather than a rediscovery.
 DEFERRED = {
     "gmail": (
-        "The narrowest read-only scope reaching settings.filters.list is gmail.readonly, "
-        "which also reads every message body in every mailbox (API-SURFACE.md #10). Mail "
+        "The narrowest read-only scope reaching mailbox settings was gmail.readonly, "
+        "which also reads every message body in every mailbox (API-SURFACE.md #10). Google has since "
+        "added gmail.settings.filters.readonly, for filters alone (#12). Mail "
         "flow does not need it - reports.activities.list(applicationName=gmail) is covered "
         "by admin.reports.audit.readonly. Deferred 2026-09-01 so the key file cannot read "
         "mail. Re-adding buys the filter/forwarding/delegate persistence audit and nothing else."
     ),
 }
 
-# Read-only scopes Google added that nobody has decided on. A scope joins the allowlist by ADR or
-# not at all (GOALS.md), so a re-pin must not add one. Remove an entry here when its ADR lands.
-HELD = {
-    "https://www.googleapis.com/auth/chrome.management.browsers.readonly",
-    "https://www.googleapis.com/auth/chrome.management.enrollmenttokens.readonly",
-}
+# The phase-1 allowlist, exactly. A scope joins it by ADR or not at all (GOALS.md), so a re-pin can't
+# add one: a read that needs a scope missing from here is listed as HELD instead.
+APPROVED = frozenset(f"https://www.googleapis.com/auth/{name}" for name in (
+    "admin.chrome.printers.readonly",
+    "admin.datatransfer.readonly",
+    "admin.directory.customer.readonly",
+    "admin.directory.device.chromeos.readonly",
+    "admin.directory.device.mobile.readonly",
+    "admin.directory.domain.readonly",
+    "admin.directory.group.readonly",
+    "admin.directory.orgunit.readonly",
+    "admin.directory.resource.calendar.readonly",
+    "admin.directory.rolemanagement.readonly",
+    "admin.directory.user.readonly",
+    "admin.directory.userschema.readonly",
+    "admin.reports.audit.readonly",
+    "admin.reports.usage.readonly",
+    "calendar.acls.readonly",
+    "calendar.readonly",
+    "chrome.management.appdetails.readonly",
+    "chrome.management.policy.readonly",
+    "chrome.management.profiles.readonly",
+    "chrome.management.reports.readonly",
+    "chrome.management.securityinsights.readonly",
+    "chrome.management.telemetry.readonly",
+    "cloud-identity.allowlisteddomains.readonly",
+    "cloud-identity.devices.readonly",
+    "cloud-identity.groups.readonly",
+    "cloud-identity.inboundsso.readonly",
+    "cloud-identity.policies.readonly",
+    "drive.activity.readonly",
+    "drive.apps.readonly",
+    "drive.readonly",
+    "ediscovery.readonly",
+    "meetings.space.readonly",
+    "script.deployments.readonly",
+    "script.projects.readonly",
+))
 
 
 def main() -> int:
@@ -62,18 +95,22 @@ def main() -> int:
         r for r in allrows if r["api"] in DEFERRED and r["class"].startswith("READ")
     ]
 
-    candidate = sorted({s for r in reads for s in r["readonly_scopes"].split() if s} - HELD)
+    candidate = sorted({s for r in reads for s in r["readonly_scopes"].split() if s})
 
     # Greedy set cover over the methods that a read-only scope can actually reach.
     coverable = {r["method_id"]: set(r["readonly_scopes"].split()) for r in reads if r["readonly_scopes"]}
     uncovered, cover = set(coverable), []
     while uncovered:
-        best = max(candidate, key=lambda s: sum(s in coverable[m] for m in uncovered))
+        best = max(sorted(APPROVED), key=lambda s: sum(s in coverable[m] for m in uncovered))
         hits = {m for m in uncovered if best in coverable[m]}
         if not hits:
             break
         cover.append((best, len(hits)))
         uncovered -= hits
+    if unused := APPROVED - {s for s, _ in cover}:
+        print(f"ERROR: approved but no longer needed, so the list would change without an ADR: {sorted(unused)}")
+        return 1
+    held = sorted({s for m in uncovered for s in coverable[m]})
 
     trapped = collections.defaultdict(list)
     for r in reads:
@@ -108,7 +145,7 @@ def main() -> int:
                 fh.write(f"#   OFF: {sc}\n")
 
         fh.write("\n# --- HELD: new from Google, off the allowlist until an ADR adds them ---\n")
-        for s in sorted(HELD):
+        for s in held:
             fh.write(f"#   HELD: {s}\n")
 
         fh.write("\n# --- COMMA-JOINED (minimal cover only) ---\n")
@@ -123,7 +160,7 @@ def main() -> int:
     for s in sorted(trapped):
         print(f"  {s:70} {len(trapped[s]):>4} reads")
     if uncovered:
-        print(f"\nUNREACHABLE read-only ({len(uncovered)}): {sorted(uncovered)[:5]} ...")
+        print(f"\nHELD: {len(uncovered)} reads need a scope with no ADR: {sorted(uncovered)}")
     return 0
 
 

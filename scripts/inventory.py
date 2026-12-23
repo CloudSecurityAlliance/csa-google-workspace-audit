@@ -77,7 +77,7 @@ def main() -> int:
     catalogue: dict[str, dict[str, str]] = {}
     provenance: list[tuple[str, str, str, str, str]] = []
 
-    for path in sorted(SPECS.glob("*.json")):
+    for path in sorted(SPECS / s["file"] for s in json.loads((SPECS / "sources.json").read_text())["sources"]):
         doc = json.loads(path.read_text())
         api, ver = doc.get("name", path.stem), doc.get("version", "")
         walk(doc, api, ver, rows)

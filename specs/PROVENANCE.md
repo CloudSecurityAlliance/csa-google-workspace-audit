@@ -1,8 +1,8 @@
 # Provenance of the Discovery snapshots
 
 Every file's source, revision, review date and digests are in **Current pins** below, kept by
-`scripts/api_review.py` with `sources.json`. `scripts/inventory.py` also writes them to
-`analysis/provenance.csv`.
+`scripts/api_review.py` with `sources.json`. `scripts/inventory.py` also writes the revisions and digests
+to `analysis/provenance.csv`.
 
 ```
 python3 scripts/api_review.py check                     # what has changed since we pinned
@@ -43,7 +43,7 @@ The raw sha256 stays recorded because it identifies the exact bytes committed he
 
 ## Change log
 
-- **2026-12-22** — Re-pinned all 26 after review. 718 to 720 methods: Chrome Management +10, Workspace
+- **2026-12-22** (2026-12-23 UTC, as in the table below) — Re-pinned all 26 after review. 718 to 720 methods: Chrome Management +10, Workspace
   Events −8. Gmail and Calendar gained narrower scopes on 34 methods. No method changed class.
   `READ_SAFE` 260 to 264, `READ_NO_SCOPE` 12 to 9, `MUTATING` 394 to 395, scope catalogue 175 to 192.
   The allowlist is unchanged at 34. Details in `analysis/API-SURFACE.md` §12.
@@ -61,7 +61,7 @@ The raw sha256 stays recorded because it identifies the exact bytes committed he
 ## Current pins
 
 <!-- api-review: generated, do not edit -->
-| File | Version | Operations | Schemas | Reviewed | Source |
+| File | Version | Operations | Schemas | Reviewed (UTC) | Source |
 |---|---|---:|---:|---|---|
 | `admin-datatransfer_v1.json` | 20261215 | 5 | 6 | 2026-12-23 | https://admin.googleapis.com/$discovery/rest?version=datatransfer_v1 |
 | `admin-directory_v1.json` | 20261215 | 128 | 111 | 2026-12-23 | https://admin.googleapis.com/$discovery/rest?version=directory_v1 |
