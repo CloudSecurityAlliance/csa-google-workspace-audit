@@ -19,14 +19,14 @@ Not affiliated with or endorsed by Google. Google and Google Workspace are trade
 
 ## Scope
 
-**718 methods across 26 Workspace APIs.** 394 of them mutate and **will never be implemented**.
+**720 methods across 26 Workspace APIs.** 395 of them mutate and **will never be implemented**.
 
 | Class | Methods | Disposition |
 |---|---:|---|
-| Reachable with a `.readonly` scope | 260 | Implement |
+| Reachable with a `.readonly` scope | 264 | Implement |
 | A read that needs a write-capable scope | 52 | Decide per case; 24 are Cloud Search, excluded |
-| No scope declared in Discovery | 12 | Probe first |
-| Mutating | 394 | **Never implement** |
+| No scope declared in Discovery | 9 | Probe first |
+| Mutating | 395 | **Never implement** |
 
 Full per-API table and tiers: [`analysis/API-SURFACE.md`](analysis/API-SURFACE.md).
 
@@ -93,20 +93,21 @@ guarantee an MCP client does, and so that failures are legible rather than 403s.
 |---|---|
 | `specs/` | 26 upstream Discovery snapshots + `PROVENANCE.md` (URLs, revisions, raw + canonical sha256, bytes) |
 | `analysis/API-SURFACE.md` | **Start here.** The enumeration, the tiers, the four findings |
-| `analysis/operation-inventory.csv` | 718 rows, one per method, with scopes and classification |
-| `analysis/scope-catalogue.csv` | 175 scopes, each flagged read-only or not |
+| `analysis/operation-inventory.csv` | 720 rows, one per method, with scopes and classification |
+| `analysis/scope-catalogue.csv` | 192 scopes, each flagged read-only or not |
 | `analysis/dwd-scope-allowlist.txt` | **Generated.** Paste into the Admin console |
 | `docs/GOOGLE-SIDE-SETUP.md` | The operator's half: the four Google-side controls, and key custody |
 | `docs/OFFICIAL-MCP-SERVERS.md` | **Does Google already ship this?** Probed 2026-09-16: 8 first-party MCP servers exist, none touch the admin surface |
 | `DECISIONS-ADR.md` | Decision log index; entries in `DECISIONS-ADR/` |
 | `WAITING-FOR.md` | What the project is blocked on: the build waits for a basic MCP Factory |
-| `scripts/fetch_specs.sh` | Re-fetches `specs/` |
+| `scripts/api_review.py` | Compares `specs/` with what Google serves now, and re-pins it once reviewed |
 | `scripts/inventory.py` | Regenerates the inventory and the catalogue |
 | `scripts/scope_allowlist.py` | Regenerates the allowlist |
 | `scripts/check_doc_claims.py` | Asserts every count in the prose still matches the generated data |
 
 ```bash
-./scripts/fetch_specs.sh && python3 scripts/inventory.py && python3 scripts/scope_allowlist.py
+python3 scripts/api_review.py check      # then the `update` line it prints
+python3 scripts/inventory.py && python3 scripts/scope_allowlist.py
 python3 scripts/check_doc_claims.py   # run before committing prose
 ```
 

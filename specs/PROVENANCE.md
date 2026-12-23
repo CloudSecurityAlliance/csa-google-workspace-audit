@@ -1,10 +1,16 @@
 # Provenance of the Discovery snapshots
 
-Fetched **2026-09-16** by `scripts/fetch_specs.sh`, refreshing the 2026-09-01 set. Every file
-below carries its fetch source, upstream `revision`, raw sha256, canonical sha256 and byte count,
-in the format [`csa-google-gmail-calendar`](https://github.com/CloudSecurityAlliance/csa-google-gmail-calendar)
-established. The same fields are emitted machine-readably to `analysis/provenance.csv` by
-`scripts/inventory.py`.
+Every file's source, revision, review date and digests are in **Current pins** below, kept by
+`scripts/api_review.py` with `sources.json`. `scripts/inventory.py` also writes them to
+`analysis/provenance.csv`.
+
+```
+python3 scripts/api_review.py check                     # what has changed since we pinned
+python3 scripts/api_review.py update --reviewed CODE    # check prints this line
+```
+
+Re-pinning is one change with everything derived from it: run `inventory.py`, `scope_allowlist.py` and
+`check_doc_claims.py`, and correct the prose.
 
 Google publishes **Discovery documents**, not OpenAPI. They are the artifact Google's own client
 libraries are generated from, so they are authoritative rather than best-effort — but they are
@@ -14,68 +20,6 @@ Each method's `scopes` array is the only source used for scope claims in this re
 Google's prose documentation is known to disagree with it: `csa-google-gmail-calendar` found the
 Calendar docs listing three read-only scopes on the page describing event creation, and the Gmail
 docs omitting `gmail.modify` while describing trash.
-
-## The snapshots
-
-| file | id | revision | source URL | sha256 | canonical sha256 | bytes |
-|---|---|---|---|---|---|---|
-| `admin-datatransfer_v1.json` | `admin:datatransfer_v1` | 20260913 | https://admin.googleapis.com/$discovery/rest?version=datatransfer_v1 | `78da0010808c0a96…` | `fcd0dc354b80b5d5…` | 15933 |
-| `admin-directory_v1.json` | `admin:directory_v1` | 20260913 | https://admin.googleapis.com/$discovery/rest?version=directory_v1 | `fd64bd5cd1220d9b…` | `13d55dfb9b9e229d…` | 386772 |
-| `admin-reports_v1.json` | `admin:reports_v1` | 20260913 | https://admin.googleapis.com/$discovery/rest?version=reports_v1 | `b2d69328aa03a0a0…` | `ad80f7c37c95be3c…` | 94956 |
-| `alertcenter-v1beta1.json` | `alertcenter:v1beta1` | 20260914 | https://alertcenter.googleapis.com/$discovery/rest?version=v1beta1 | `080be751b1682e2a…` | `af6572db5a0602fa…` | 99710 |
-| `calendar-v3.json` | `calendar:v3` | 20260826 | https://calendar-json.googleapis.com/$discovery/rest?version=v3 | `e1ccc2b94a3178b6…` | `3bdf9518a62f3479…` | 169810 |
-| `chromemanagement-v1.json` | `chromemanagement:v1` | 20260915 | https://chromemanagement.googleapis.com/$discovery/rest?version=v1 | `9083efdedd1c2c7a…` | `092d3ec7eb49e5b9…` | 393366 |
-| `chromepolicy-v1.json` | `chromepolicy:v1` | 20260915 | https://chromepolicy.googleapis.com/$discovery/rest?version=v1 | `22a69137d956b2a9…` | `cada14e3bb1ce789…` | 81855 |
-| `cloudidentity-v1.json` | `cloudidentity:v1` | 20260914 | https://cloudidentity.googleapis.com/$discovery/rest?version=v1 | `21be5e7134602982…` | `bf3b3cf616a6feca…` | 236728 |
-| `cloudsearch-v1.json` | `cloudsearch:v1` | 20260819 | https://cloudsearch.googleapis.com/$discovery/rest?version=v1 | `89e6651feab8c986…` | `1e8dbbaf9fb138f1…` | 332906 |
-| `docs-v1.json` | `docs:v1` | 20260909 | https://docs.googleapis.com/$discovery/rest?version=v1 | `f5fabc3607d5d638…` | `3651bef78b376a51…` | 236937 |
-| `drive-v3.json` | `drive:v3` | 20260904 | https://www.googleapis.com/discovery/v1/apis/drive/v3/rest | `37fe86fda0c1f580…` | `f943300a8208b927…` | 269466 |
-| `driveactivity-v2.json` | `driveactivity:v2` | 20260913 | https://driveactivity.googleapis.com/$discovery/rest?version=v2 | `73f3d11e76cdf934…` | `3cdbb2fb82027436…` | 48869 |
-| `forms-v1.json` | `forms:v1` | 20260909 | https://forms.googleapis.com/$discovery/rest?version=v1 | `3c8cb62fac7989e0…` | `cf833f1720b5d7b9…` | 69010 |
-| `gmail-v1.json` | `gmail:v1` | 20260907 | https://gmail.googleapis.com/$discovery/rest?version=v1 | `67d12d2b318b0ff6…` | `ff15bf5eecd7ae66…` | 217687 |
-| `gmailpostmastertools-v2.json` | `gmailpostmastertools:v2` | 20260915 | https://gmailpostmastertools.googleapis.com/$discovery/rest?version=v2 | `79b2fa94e76bd511…` | `85ccb1e1388b7223…` | 54505 |
-| `groupssettings-v1.json` | `groupssettings:v1` | 20220614 | https://groupssettings.googleapis.com/$discovery/rest?version=v1 | `9ef2d75cf6bb83f0…` | `c40c5ba51914961e…` | 28402 |
-| `keep-v1.json` | `keep:v1` | 20260906 | https://keep.googleapis.com/$discovery/rest?version=v1 | `65d40cc965faedaa…` | `cd79d9af6835c642…` | 22366 |
-| `licensing-v1.json` | `licensing:v1` | 20260914 | https://licensing.googleapis.com/$discovery/rest?version=v1 | `261d0ff44660cdf3…` | `35074f3bea4ab85b…` | 20725 |
-| `meet-v2.json` | `meet:v2` | 20260914 | https://meet.googleapis.com/$discovery/rest?version=v2 | `83947503c342184d…` | `960edba8f080db51…` | 78342 |
-| `people-v1.json` | `people:v1` | 20260914 | https://people.googleapis.com/$discovery/rest?version=v1 | `cbfdbafcee602b67…` | `452e85a50db2876d…` | 144907 |
-| `script-v1.json` | `script:v1` | 20260906 | https://script.googleapis.com/$discovery/rest?version=v1 | `f3e0d95798e5eca7…` | `8e0deef14001ee6d…` | 66588 |
-| `sheets-v4.json` | `sheets:v4` | 20260909 | https://sheets.googleapis.com/$discovery/rest?version=v4 | `9933a356892fc661…` | `d54285a6ed7c70e1…` | 378032 |
-| `slides-v1.json` | `slides:v1` | 20260909 | https://slides.googleapis.com/$discovery/rest?version=v1 | `e3d2d91ca6b8bf0e…` | `a2c694da9720274f…` | 227920 |
-| `tasks-v1.json` | `tasks:v1` | 20260915 | https://tasks.googleapis.com/$discovery/rest?version=v1 | `d503782e3a3f87d4…` | `324d79a49a525508…` | 31887 |
-| `vault-v1.json` | `vault:v1` | 20260905 | https://vault.googleapis.com/$discovery/rest?version=v1 | `3a9684370c293cf3…` | `eeff588afaf412e5…` | 110660 |
-| `workspaceevents-v1.json` | `workspaceevents:v1` | 20260906 | https://workspaceevents.googleapis.com/$discovery/rest?version=v1 | `ec6b63b33cbc6900…` | `59b6549c9412f05d…` | 77739 |
-
-Full digests (raw sha256, of the exact bytes committed here):
-
-```
-78da0010808c0a96c19115ca21a65d8fb29d180a1474c1f6ba18917b89aa6496  admin-datatransfer_v1.json
-fd64bd5cd1220d9be2885cbe8d0fa7580486dd81294f4bef7632980e50a19b7e  admin-directory_v1.json
-b2d69328aa03a0a05edda6e31ef0ab811f3f08633714c0a0be732b5609ffda47  admin-reports_v1.json
-080be751b1682e2a802ae3504ac0af724686c78c5b24eb377ec9a80ecb98dcb4  alertcenter-v1beta1.json
-e1ccc2b94a3178b6e00cf1a7051fb9e352647b6000b8509f11881ef1bc8e33ac  calendar-v3.json
-9083efdedd1c2c7a99522ea0630dca73fd6d2449d814cbbd849337da73c95fc4  chromemanagement-v1.json
-22a69137d956b2a9daba677cf1efcf8cb920cb2a1b286946060500ea16466dc6  chromepolicy-v1.json
-21be5e7134602982122cfe0759bfb19eb23ce49d8697ebba768f1cb88b2fcc81  cloudidentity-v1.json
-89e6651feab8c986d4f267a2339dc1b6adabb52d3b8ac5cedb56d5b9d50204ac  cloudsearch-v1.json
-f5fabc3607d5d6382c5544a6ed074f89f1118a332929fee137f06af98ecb679b  docs-v1.json
-37fe86fda0c1f58072e1e6e9f46f2d8e8692073d767d7492aeaca2c83b4bb1d8  drive-v3.json
-73f3d11e76cdf934691353217d4c78677a5dc8a4692ffe362315152347c8a1ec  driveactivity-v2.json
-3c8cb62fac7989e095a648d6b93ca3ab11966bea1562d526741213a3fa25f6a6  forms-v1.json
-67d12d2b318b0ff648e001b5ba93c3f552551cd79c1209f4a651d69f13c7cd33  gmail-v1.json
-79b2fa94e76bd511a08427508107101cfc32b621dc45744f35d2057e266c37be  gmailpostmastertools-v2.json
-9ef2d75cf6bb83f068370c1cfeb8d72b4bf0eeea4f45aef4298d5215afddb2c8  groupssettings-v1.json
-65d40cc965faedaadd15e41c86f9bd3e476b3fe48827df5faa61fb9fcb4780cc  keep-v1.json
-261d0ff44660cdf31ac01b774f24898663e3d98d193da9f1dcc402c897dfe890  licensing-v1.json
-83947503c342184d1953b1909dddc70bdf01fbc69e7331bd97983561bd59aa2e  meet-v2.json
-cbfdbafcee602b6740769d909a10bfe6048b96e7ba2a3d052938d8bf9101cffc  people-v1.json
-f3e0d95798e5eca74950076ab5aa91a822acb1b877d03eece2101b934cbf3218  script-v1.json
-9933a356892fc6613fb6f2177ef631b736575f1fbf85bc90cbb8301d23f92b63  sheets-v4.json
-e3d2d91ca6b8bf0ed4190bcf52ea2614e56d8a90f5a8e33e1a514571437645b3  slides-v1.json
-d503782e3a3f87d4132fbc9684545f6ebcc9a2df3505effd64092712bd157a95  tasks-v1.json
-3a9684370c293cf394819ee8cfef9843d986f8c06a83371de49a48e281240c6b  vault-v1.json
-ec6b63b33cbc6900a42d21867bc8c338ade2644b023755bc546f07a2836d1ab6  workspaceevents-v1.json
-```
 
 ## Why there are two digests
 
@@ -97,22 +41,12 @@ python3 -c "import json,hashlib,sys;print(hashlib.sha256(json.dumps(json.load(op
 
 The raw sha256 stays recorded because it identifies the exact bytes committed here.
 
-Following the sibling repo's precedent, the three semantically-identical documents were **not**
-re-committed — churning 580 KB of bytes to record a key reshuffle would make every future diff
-harder to read for no information gained. Their entries below are the 2026-09-01 bytes, re-verified
-as current on 2026-09-16.
-
-## Revision ages, oldest first
-
-`groupssettings:v1` is revision **20220614** — over four years old, and the only snapshot here not
-revised within the last three weeks. It is also one of the four APIs with no read-only scope. An
-API Google has not touched since 2022 is unlikely to grow one.
-
-`cloudsearch:v1` (20260819) and `calendar:v3` (20260826) are next oldest and were unchanged on
-re-fetch. Everything else carries a 2026-09 revision.
-
 ## Change log
 
+- **2026-12-22** — Re-pinned all 26 after review. 718 to 720 methods: Chrome Management +10, Workspace
+  Events −8. Gmail and Calendar gained narrower scopes on 34 methods. No method changed class.
+  `READ_SAFE` 260 to 264, `READ_NO_SCOPE` 12 to 9, `MUTATING` 394 to 395, scope catalogue 175 to 192.
+  The allowlist is unchanged at 34. Details in `analysis/API-SURFACE.md` §12.
 - **2026-09-16** — Re-fetched all 26. **23 revisions moved**; 3 were unchanged. **9 methods were
   added, 0 removed, and no existing method's `scopes` array changed** — the read/write
   classification of every previously-classified method is intact. The new methods are 3
@@ -123,3 +57,98 @@ re-fetch. Everything else carries a 2026-09 revision.
   all unchanged**. Added the canonical digest, and the per-file source URL and byte count this
   file had previously delegated to `analysis/provenance.csv`.
 - **2026-09-01** — Initial fetch of all 26 documents.
+
+## Current pins
+
+<!-- api-review: generated, do not edit -->
+| File | Version | Operations | Schemas | Reviewed | Source |
+|---|---|---:|---:|---|---|
+| `admin-datatransfer_v1.json` | 20261215 | 5 | 6 | 2026-12-23 | https://admin.googleapis.com/$discovery/rest?version=datatransfer_v1 |
+| `admin-directory_v1.json` | 20261215 | 128 | 111 | 2026-12-23 | https://admin.googleapis.com/$discovery/rest?version=directory_v1 |
+| `admin-reports_v1.json` | 20261215 | 6 | 27 | 2026-12-23 | https://admin.googleapis.com/$discovery/rest?version=reports_v1 |
+| `alertcenter-v1beta1.json` | 20261214 | 11 | 80 | 2026-12-23 | https://alertcenter.googleapis.com/$discovery/rest?version=v1beta1 |
+| `calendar-v3.json` | 20261216 | 38 | 39 | 2026-12-23 | https://calendar-json.googleapis.com/$discovery/rest?version=v3 |
+| `chromemanagement-v1.json` | 20261217 | 71 | 200 | 2026-12-23 | https://chromemanagement.googleapis.com/$discovery/rest?version=v1 |
+| `chromepolicy-v1.json` | 20261217 | 14 | 52 | 2026-12-23 | https://chromepolicy.googleapis.com/$discovery/rest?version=v1 |
+| `cloudidentity-v1.json` | 20261216 | 70 | 121 | 2026-12-23 | https://cloudidentity.googleapis.com/$discovery/rest?version=v1 |
+| `cloudsearch-v1.json` | 20261211 | 49 | 223 | 2026-12-23 | https://cloudsearch.googleapis.com/$discovery/rest?version=v1 |
+| `docs-v1.json` | 20261217 | 3 | 202 | 2026-12-23 | https://docs.googleapis.com/$discovery/rest?version=v1 |
+| `drive-v3.json` | 20261215 | 64 | 54 | 2026-12-23 | https://www.googleapis.com/discovery/v1/apis/drive/v3/rest |
+| `driveactivity-v2.json` | 20261215 | 1 | 66 | 2026-12-23 | https://driveactivity.googleapis.com/$discovery/rest?version=v2 |
+| `forms-v1.json` | 20261216 | 10 | 64 | 2026-12-23 | https://forms.googleapis.com/$discovery/rest?version=v1 |
+| `gmail-v1.json` | 20261214 | 79 | 56 | 2026-12-23 | https://gmail.googleapis.com/$discovery/rest?version=v1 |
+| `gmailpostmastertools-v2.json` | 20261221 | 14 | 33 | 2026-12-23 | https://gmailpostmastertools.googleapis.com/$discovery/rest?version=v2 |
+| `groupssettings-v1.json` | 20220614 | 3 | 1 | 2026-12-23 | https://groupssettings.googleapis.com/$discovery/rest?version=v1 |
+| `keep-v1.json` | 20261216 | 7 | 16 | 2026-12-23 | https://keep.googleapis.com/$discovery/rest?version=v1 |
+| `licensing-v1.json` | 20261218 | 7 | 4 | 2026-12-23 | https://licensing.googleapis.com/$discovery/rest?version=v1 |
+| `meet-v2.json` | 20261217 | 24 | 36 | 2026-12-23 | https://meet.googleapis.com/$discovery/rest?version=v2 |
+| `people-v1.json` | 20261220 | 24 | 72 | 2026-12-23 | https://people.googleapis.com/$discovery/rest?version=v1 |
+| `script-v1.json` | 20261214 | 16 | 31 | 2026-12-23 | https://script.googleapis.com/$discovery/rest?version=v1 |
+| `sheets-v4.json` | 20261216 | 17 | 276 | 2026-12-23 | https://sheets.googleapis.com/$discovery/rest?version=v4 |
+| `slides-v1.json` | 20261217 | 5 | 155 | 2026-12-23 | https://slides.googleapis.com/$discovery/rest?version=v1 |
+| `tasks-v1.json` | 20261220 | 14 | 9 | 2026-12-23 | https://tasks.googleapis.com/$discovery/rest?version=v1 |
+| `vault-v1.json` | 20261215 | 33 | 73 | 2026-12-23 | https://vault.googleapis.com/$discovery/rest?version=v1 |
+| `workspaceevents-v1.json` | 20261221 | 7 | 8 | 2026-12-23 | https://workspaceevents.googleapis.com/$discovery/rest?version=v1 |
+
+SHA-256 of the exact bytes here:
+
+```
+645f71085b410a2c01d39c42d66b088d8b7d5958850397dc803f5599fcdf1059  admin-datatransfer_v1.json
+46007d2ee9af7a3a0a463e359b3bb47e7014453749bdf9588f600d6c2bc341ee  admin-directory_v1.json
+a950db8d1cff66e7a0875942d01f52aec57f20f22ae48b6f37d23ee01d32f7e1  admin-reports_v1.json
+f9f1c21d55b1dbfcfdb42678800153bd07ef9bdba480925b626506064d33fcf2  alertcenter-v1beta1.json
+0745d2c1c30c220ebb4a04e8cdcbce615b52aa71048f10792528ed96ded6d78e  calendar-v3.json
+6206daf0fafe4fdd0acd422fa7a61a41786144394ee80e417a84513c9bd311fb  chromemanagement-v1.json
+b9a80d7d36a057e1b23a7b86de26dbd054551108ce3c033e85f02a5b6efd1a6d  chromepolicy-v1.json
+1e5fa4b2dbfb8175bb410702dbbbb280387b4a55b29c6cc403ef0cd43e675a17  cloudidentity-v1.json
+e040474282030b05a0d5f1febd1feb72f6b5899fc8bd8cb52ef84270b6b840e8  cloudsearch-v1.json
+b3243df089e3d0ccead900f9435d1832e007318ec059dd247bdc14661d41ed70  docs-v1.json
+3c1fd03aaeabb88a2a4bca16a392166131febfd85393a0ec92de4544ca43950f  drive-v3.json
+894296a0d9277ee1ecd54da3a00b8dda4f43f24481df0ce6996b33b503f8e2f0  driveactivity-v2.json
+68e285baad08193a7582cc979dfd643f2422d2e4d95124bafffa02e2db4617d0  forms-v1.json
+15cb8f25660b7ca21425d336adf45323527ccc6943488986307817ffa9adc855  gmail-v1.json
+ab3ac3b79fd6a3d09516859eb768414606e8e7b05f9cf2de1437233ac16602a1  gmailpostmastertools-v2.json
+9ef2d75cf6bb83f068370c1cfeb8d72b4bf0eeea4f45aef4298d5215afddb2c8  groupssettings-v1.json
+ffb4aa42a7b66df66cf78c43b923b054f336ee9b87198cdcba75fcb41a9f1e11  keep-v1.json
+4446c8ff1aac4ac112aaf1847573373cd27e2c8875fcd1fcfe2d3d23c4d7f3b5  licensing-v1.json
+917149540b7ce45438e6ce88fce8669d9366d152f166e0199920f82908ed7b15  meet-v2.json
+e4c0927bbddb78c6fdbfb924ed6f14909d8fdf90163b3419dafa022665c7fc2d  people-v1.json
+168fbcdea958e9226a86bdebac1885fea59495f07949f288502f053a4ce70bb8  script-v1.json
+3c4714ea38e89cdfc42ee8beffc81eb88e0b9d5ff17cb2948d91c6da1562b448  sheets-v4.json
+a97bfcf55ca79d266761529be249e924a7d0ddf3800e9252a1c4c9deabb757cf  slides-v1.json
+38b76b2e5d85d75c532a41d37cf1f530a49ca672ffe590a73f89c52f870a02eb  tasks-v1.json
+7a7a723793a141d78eec5c4f8dbf0d8581a013fdc3cc5f1b743e622522258e74  vault-v1.json
+75fe3adf0704197b9fa302ff1a7a1802d349c1fdc3d5a06efcf4ae7478548743  workspaceevents-v1.json
+```
+
+SHA-256 ignoring key order, which is the one that shows a real change:
+
+```
+ba64ba59410f51f85afb351892f50cc7898764c39e818b2af6b0f3c8129b34ac  admin-datatransfer_v1.json
+4c6e9fd5d2b8faee13ec80b564013e2819306e4823c45d7a3a57ef05342f832b  admin-directory_v1.json
+14dfa1ed36a4173188c9ee2d40cbde0960b39fa68de37dbb36e09d64e8b28ae7  admin-reports_v1.json
+a70a5b98095ce6d7ff2fa274e7e2b067f5851e5038f3beafd7250788b3c5dc49  alertcenter-v1beta1.json
+b7f2b8bef8f83f29ba75318a275ebe6765ee96cf004da0bdd7813b7a6955d5dc  calendar-v3.json
+dff94ca5f5bf0823fa38b31ccf917b1e6f4e493759135272b693112ad955b49b  chromemanagement-v1.json
+68d431f95aa3b5dc41fa93f5cde4113d7f71d1eec21d4d0351271ae33c73fff0  chromepolicy-v1.json
+d3cdd6eb5870ccbd0d0f40504bb5002606779f904065eec34d9b0ecce61e6904  cloudidentity-v1.json
+5f3cf85114f3a2514ef603abb5ac65cd9819be196796aa22d55b012c2e11f333  cloudsearch-v1.json
+23fc41eb8682e8697a6551190d4e93bbb85aa413bbf35377be26ce9ff41a94a9  docs-v1.json
+df68dccac3961a46b9a114921b17ac6b8f95f3d4717f2f5003a80c4b98442333  drive-v3.json
+2aac4422f72b6e5143fe8b7f2b319ba9e13b99f42c4895708a73ea4b25c7cc7e  driveactivity-v2.json
+825856d0a34295c65c6d27f0f5f312ffe33309b3d166c92cd8a7e0d1636a9258  forms-v1.json
+d5a4ebf5028b3730d0f81754bda5cbc858c53df65889c1f33ee868144938f008  gmail-v1.json
+2187580f9520285d081133d8e53dc7d5a408dfc921d1c73f1e5125ec5c924c2b  gmailpostmastertools-v2.json
+c40c5ba51914961ec6505c557c71bae275b363dd385fd1dcd9c9d03f5b54ba6f  groupssettings-v1.json
+6b62615c708fed42f7b17ddfb82dfa60bec2639ab462ccde8c64c5f3675625b1  keep-v1.json
+dbc738a53f26c356fb63053a903d795c87b55a1dbd348f26483579564aa3bfa4  licensing-v1.json
+d55d56537ce26c25f8cce68ca4ac17dc9bf640ca5e874a05022f02bee9c3e06d  meet-v2.json
+da4d0828f3a920217b384ebefcd08b267d200d7d08f59aab047972fd4a825e74  people-v1.json
+85540497a44287068d92234c10cb15843449d1bd3ce15742745bfa510db3b1fe  script-v1.json
+8ba457f7a7881d99b2175bc661e69e7e73efffa748f3fbf28cff84f5d02fafbf  sheets-v4.json
+e97ab6bfa1a40724e6747907645a43350ee6ed8e0e00926c9182cfafc3627c65  slides-v1.json
+f30a70ce5cb020d9732a5b117abb23becc9a061e42076fcecf4e9d6cf29fb6fa  tasks-v1.json
+7fee1d4487cd85da12a49e68d60495a91ccdff9729f2951d7081c516bb3f9194  vault-v1.json
+959536af6099cdbdb15155b9dd3fd62ade62b20c8e44c5a4e2d8d3b8a90680f5  workspaceevents-v1.json
+```
+<!-- /api-review -->

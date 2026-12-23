@@ -17,7 +17,7 @@ The owner and the check-back date are the AI's choices, not Kurt's.
 ## WF-001: A basic MCP Factory for third-party APIs
 
 - **Category:** dependency (another project has to ship).
-- **What is blocked:** the build: implementing the 260 methods reachable with a `.readonly` scope (see
+- **What is blocked:** the build: implementing the 264 methods reachable with a `.readonly` scope (see
   [`TODO.md`](TODO.md), *Build*). The research that is already here (the Discovery snapshots, the operation
   inventory, the scope allowlist) is not blocked, and the drift checks under *Drift* can continue during the wait.
 - **Why waiting:** the MCP Factory is CSA's reusable process for taking a third-party API to a tested library and

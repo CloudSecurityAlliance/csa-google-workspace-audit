@@ -15,7 +15,8 @@ Created 2026-09-16.
 
 ## Drift
 
-- [ ] **Nothing watches the upstream surface** *automatically* —
+- [x] **Something watches the upstream surface**: `.github/workflows/api-review.yml` runs
+  `scripts/api_review.py` weekly and keeps one issue up to date (#12). Before that —
   [CINO-PE #49](https://github.com/CloudSecurityAlliance-Internal/CINO-Engineering/issues/49).
   Run once by hand on 2026-09-16 ([API-SURFACE §11](analysis/API-SURFACE.md#11-finding-6--the-first-re-classification-found-no-scope-change-anywhere)):
   23 of 26 revisions moved, 9 methods arrived, **0 scope arrays changed**, allowlist unchanged. The
@@ -29,9 +30,9 @@ Created 2026-09-16.
 
 - [ ] **Waiting for a basic MCP Factory for third-party APIs** before building:
   [`WAITING-FOR.md`](WAITING-FOR.md) WF-001. Implementing the methods (the next item) waits with it.
-- [ ] **Implement the 260 methods reachable with a `.readonly` scope.** None are built. Ordering and
+- [ ] **Implement the 264 methods reachable with a `.readonly` scope.** None are built. Ordering and
   rationale in [`GOALS.md`](GOALS.md).
-- [ ] **Probe the 12 methods for which Discovery declares no scope.** Probe before assuming either way.
+- [ ] **Probe the 9 methods for which Discovery declares no scope.** Probe before assuming either way.
 - [ ] **Decide the 52 case-by-case methods** — reads that require a write-capable scope. 24 are Cloud
   Search and already excluded; the rest need a per-case decision and the default is no.
 

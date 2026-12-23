@@ -4,23 +4,23 @@
 mechanically from the Discovery snapshots in `specs/` by `scripts/inventory.py`; nothing is
 transcribed from Google's prose. Re-run the script rather than editing the numbers.
 
-Generated from 26 Discovery documents fetched 2026-09-16. **718 methods, 175 distinct OAuth
+Generated from 26 Discovery documents fetched 2026-12-22. **720 methods, 192 distinct OAuth
 scopes.**
 
 ## 1. The one-line answer
 
-Of 718 methods across every Workspace-adjacent API: **394 mutate and will never be
-implemented**. Of the 324 that read, **260 are reachable with a scope Google itself labels
+Of 720 methods across every Workspace-adjacent API: **395 mutate and will never be
+implemented**. Of the 325 that read, **264 are reachable with a scope Google itself labels
 `.readonly`** — those are the product. **52 are reads that can only be performed while holding a
-write-capable scope**, and they are the whole design problem. 12 declare no scope at all and
+write-capable scope**, and they are the whole design problem. 9 declare no scope at all and
 need a live probe.
 
 | Class | Methods | Meaning |
 |---|---:|---|
-| `READ_SAFE` | 260 | Reachable holding only a `.readonly` scope. **Implement.** |
+| `READ_SAFE` | 264 | Reachable holding only a `.readonly` scope. **Implement.** |
 | `READ_NEEDS_RW` | 52 | A read, but the narrowest scope that reaches it can also write. **Decide per case.** |
-| `READ_NO_SCOPE` | 12 | Discovery declares no scope. **Probe before trusting.** |
-| `MUTATING` | 394 | Creates, updates, deletes. **Never implement.** |
+| `READ_NO_SCOPE` | 9 | Discovery declares no scope. **Probe before trusting.** |
+| `MUTATING` | 395 | Creates, updates, deletes. **Never implement.** |
 
 ## 2. Per-API breakdown
 
@@ -30,7 +30,7 @@ need a live probe.
 | `gmail:v1` | 79 | 30 | 0 | 0 | 49 | A |
 | `cloudidentity:v1` | 70 | 31 | 1 | 3 | 35 | A |
 | `drive:v3` | 64 | 27 | 2 | 0 | 35 | A |
-| `chromemanagement:v1` | 61 | 40 | 0 | 5 | 16 | A |
+| `chromemanagement:v1` | 71 | 44 | 0 | 6 | 21 | A |
 | `cloudsearch:v1` | 49 | 0 | 24 | 0 | 25 | **D — exclude** |
 | `calendar:v3` | 38 | 12 | 0 | 0 | 26 | A |
 | `vault:v1` | 33 | 11 | 1 | 0 | 21 | A |
@@ -38,7 +38,7 @@ need a live probe.
 | `people:v1` | 24 | 11 | 0 | 0 | 13 | D |
 | `sheets:v4` | 17 | 3 | 2 | 0 | 12 | D — sibling repo |
 | `script:v1` | 16 | 6 | 3 | 0 | 7 | B |
-| `workspaceevents:v1` | 15 | 3 | 0 | 4 | 8 | C |
+| `workspaceevents:v1` | 7 | 3 | 0 | 0 | 4 | C |
 | `chromepolicy:v1` | 14 | 2 | 0 | 0 | 12 | A |
 | `gmailpostmastertools:v2` | 14 | 2 | 5 | 0 | 7 | B |
 | `tasks:v1` | 14 | 4 | 0 | 0 | 10 | D |
@@ -124,12 +124,11 @@ read-only, and several of which (`cloud_search.indexing`, `cloud_search.settings
 search index. It contributes 24 of the 52 traps by itself. Unless CSA actually runs Cloud Search,
 excluding it removes nearly half the problem for no loss.
 
-## 6. Finding 4 — 12 methods declare no scope in Discovery
+## 6. Finding 4 — 9 methods declare no scope in Discovery
 
 `chromemanagement.customers.connectorConfigs.{get,list}` ·
 `chromemanagement.customers.certificateProvisioningProcesses.*` ·
-`chromemanagement.operations.list` · `cloudidentity.customers.userinvitations.{get,list,isInvitableUser}` ·
-`workspaceevents.tasks.*`
+`chromemanagement.operations.list` · `chromemanagement.customers.getSubscriptionInfo` · `cloudidentity.customers.userinvitations.{get,list,isInvitableUser}`
 
 An absent `scopes` array means the snapshot cannot tell us what these need. Per the house rule
 that a probe beats documentation, these get a live call before any of them is implemented.
@@ -199,12 +198,15 @@ error.* Exhaustion must be explicit.
 Missed in the first pass because these methods classify as `READ_SAFE` — they do accept a
 `.readonly` scope. The problem is which one.
 
-`settings.filters.list`, `settings.delegates.list`, `settings.forwardingAddresses.list` and
-`getAutoForwarding` accept exactly four scopes: `mail.google.com`, `gmail.modify`,
-`gmail.readonly`, `gmail.settings.basic`. There is no settings-only read scope. So:
+`settings.delegates.list`, `settings.forwardingAddresses.list` and `getAutoForwarding` accept
+exactly four scopes: `mail.google.com`, `gmail.modify`, `gmail.readonly`, `gmail.settings.basic`.
+None of those is settings-only and read-only. So:
 
 - `gmail.readonly` — read-only, **and reads every message body in every mailbox**.
 - `gmail.settings.basic` — settings-only, **and can create filters and forwarding rules**.
+
+**Filters are the exception since late 2026.** `settings.filters.list` and `.get` also accept the new
+`gmail.settings.filters.readonly`, which reads filters and nothing else (§12).
 
 Both are broad, in opposite directions. This is the §3 trap in a different shape, and it means
 **the mailbox-persistence audit and the mail-flow log are separable decisions**: §9 needs no
@@ -242,9 +244,30 @@ was never on it. Still 34 scopes, still all `.readonly`. A surface that grows wi
 new grant is the good case; the check exists for the case where it does not.
 
 **What this run is evidence for, and what it is not.** Fifteen days is one sample. It establishes
-that the diff is cheap and mechanical — `./scripts/fetch_specs.sh && python3 scripts/inventory.py`
+that the diff is cheap and mechanical — re-fetch, run `scripts/inventory.py`
 and compare — not that Google's scope arrays are stable. The thing being watched for is a method
 that gains a write-capable scope or loses its read-only one, and a single clean run says nothing
 about whether that will happen. See `specs/PROVENANCE.md` for the per-file digests, and note the
 raw-sha256 trap recorded there: 26 of 26 files re-fetched to different bytes, but only 23 had
 actually changed.
+
+## 12. Finding 7 — Google split Gmail's permissions, and withdrew methods
+
+Second comparison, **2026-12-22**, against the 2026-09-16 pins: 718 methods to 720.
+
+- **Gmail filters can now be read without reading mail.** `gmail.settings.filters.readonly` is new and
+  reaches `settings.filters.list` and `.get` only. [ADR-001](../DECISIONS-ADR/ADR-001.md) deferred Gmail
+  partly because no such scope existed. Forwarding addresses, delegates, send-as and auto-forwarding
+  still need `gmail.readonly` or `gmail.settings.basic`. Gmail stays deferred until an ADR says otherwise.
+- **Chrome Management gained 10 methods.** Four are reads of managed browsers and enrollment tokens, under
+  two new read-only scopes. Both scopes are **held off the allowlist** (`HELD` in
+  `scripts/scope_allowlist.py`), because a scope is added by ADR or not at all. `getSubscriptionInfo`
+  declares no scope.
+- **Workspace Events lost 8 methods:** all of `tasks.*`, and `message.stream`. This is the first time
+  Google has withdrawn anything we had classified.
+- **34 existing Gmail and Calendar methods accept different scopes.** 31 only gained narrower ones. Three
+  draft methods (`send`, `update`, `delete`) no longer accept an add-on scope we never used. No method
+  changed class.
+
+The phase-1 allowlist is still the same 34 scopes. Of the 264 `READ_SAFE` methods, the four new Chrome
+reads need a held scope.
