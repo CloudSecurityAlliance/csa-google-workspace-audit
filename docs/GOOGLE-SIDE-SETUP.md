@@ -46,8 +46,8 @@ Paste the client ID from step 1 and the comma-joined scope list from the bottom 
 
 **This page is the security boundary.** It is readable at any time and shows exactly what this
 tool may do across the tenant. If every entry ends in `.readonly`, an edited client can
-make almost no changes. The exceptions are listed in `analysis/dwd-scope-allowlist.txt`, and
-[ADR-002](../DECISIONS-ADR/ADR-002.md) explains them.
+make almost no changes. [ADR-002](../DECISIONS-ADR/ADR-002.md) names the
+exceptions.
 
 ### The lines that are not `.readonly`
 

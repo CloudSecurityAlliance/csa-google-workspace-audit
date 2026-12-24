@@ -28,8 +28,8 @@ package and no running service. The security-relevant artifacts are therefore:
 ## What this project does, and the shape of the risk
 
 A read-only auditor of a Google Workspace tenant, authenticating with a **service account using
-domain-wide delegation**. That credential has no ACL ceiling beneath it: it can read every file in the tenant, and would read
-every mailbox if a Gmail scope were added ([ADR-001](DECISIONS-ADR/ADR-001.md)). It is a bearer credential — possession alone mints tokens for every
+domain-wide delegation**. That credential can act as any user, so no one person's access limits it: it can read every file in the tenant, and would read
+every mailbox if `gmail.readonly` were added ([ADR-001](DECISIONS-ADR/ADR-001.md)). It is a bearer credential — possession alone mints tokens for every
 allowlisted scope, against every user, with no further check.
 
 Read-only is enforced in two places by two parties, and only one of them is ours:

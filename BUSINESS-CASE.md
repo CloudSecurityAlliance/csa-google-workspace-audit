@@ -47,7 +47,7 @@ not anyone runs this code.
 
 Every alternative above answers questions by holding an admin credential with full authority. This
 project holds one too — a service account with domain-wide delegation, which can read every file in
-the tenant, and would read every mailbox if a Gmail scope were added.
+the tenant, and would read every mailbox if `gmail.readonly` were added.
 
 The difference is what constrains it:
 

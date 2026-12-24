@@ -11,7 +11,7 @@ operator on their own machine — nothing listens, nothing is deployed, and ther
 endpoint. The exposure is therefore not a port; it is **a credential and a published artifact**.
 
 That credential is a Google service account with domain-wide delegation, which can read every file
-in the CSA tenant, and would read every mailbox if a Gmail scope were added ([ADR-001](DECISIONS-ADR/ADR-001.md)). It is the most privileged credential in the CSA MCP fleet, held by
+in the CSA tenant, and would read every mailbox if `gmail.readonly` were added ([ADR-001](DECISIONS-ADR/ADR-001.md)). It is the most privileged credential in the CSA MCP fleet, held by
 the least-built project.
 
 ## Exposure surface inventory
@@ -30,8 +30,8 @@ is an explicit finding rather than an omission.
 
 The service-account key is a **bearer credential**: possession alone mints tokens, for every scope on
 the domain-wide-delegation allowlist, against every user in the tenant, with no interactive consent
-and no per-user check. There is no ACL ceiling beneath it, unlike every sibling project, which
-authenticate as the operating user.
+and no per-user check. It can act as any user, so no one person's access limits it, unlike every
+sibling project, which authenticates as the operating user.
 
 Read-only therefore rests on **the allowlist, not the code**. Google refuses to mint a token for an
 unlisted scope, and only a Workspace super admin can change the list. The list does not stop every change: for the calls

@@ -22,7 +22,7 @@ failed open, the blast radius is still one user's own access.
 
 This server uses a **service account with domain-wide delegation**. There is no ceiling underneath
 it: it can read every file in the tenant, and would read
-every mailbox if a Gmail scope were added ([ADR-001](DECISIONS-ADR/ADR-001.md)). The service-account key is a bearer
+every mailbox if `gmail.readonly` were added ([ADR-001](DECISIONS-ADR/ADR-001.md)). The service-account key is a bearer
 credential — possession alone mints tokens.
 
 So read-only is enforced **twice, by two different parties**:
