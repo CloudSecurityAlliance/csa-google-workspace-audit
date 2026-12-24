@@ -138,6 +138,26 @@ def main() -> int:
             f"expected an allowlist-size claim in each of the 3 documents, found {found_allowlist}"
         )
 
+    # --- calls that change something and accept an allowlisted scope (ADR-002)
+    changes = sum(ln.startswith("#   CHANGES: ") for ln in
+                  (ROOT / "analysis" / "dwd-scope-allowlist.txt").read_text().splitlines())
+    for doc in ("README.md", "GOALS.md", "SECURITY.md", "AGENTS.md", "DECISIONS-ADR/ADR-002.md"):
+        claims = re.findall(r"(\d+)\s+calls\s+that\s+change\s+something", read(doc))
+        if not claims:
+            fails.append(f"{doc}: no longer says how many calls change something")
+        for claim in claims:
+            eq(f"{doc} calls that change something", int(claim), changes)
+    text = read("DECISIONS-ADR/ADR-002.md")
+    unscoped = sum(r["class"] == "MUTATING" and not r["scopes"] for r in csv.DictReader(
+        (ROOT / "analysis" / "operation-inventory.csv").open()))
+    for m in re.finditer(r"the (\d+)\s+listed calls and the (\d+) with no declared permission",
+                         " ".join(text.split())):
+        eq("ADR-002 listed calls", int(m.group(1)), changes)
+        eq("ADR-002 calls with no declared permission", int(m.group(2)), unscoped)
+        break
+    else:
+        fails.append("ADR-002: the sentence with both counts no longer matches its pattern")
+
     # --- distinct-scope catalogue size, claimed separately from the allowlist
     n_scopes = sum(1 for _ in csv.DictReader((ROOT / "analysis" / "scope-catalogue.csv").open()))
     found_cat = 0

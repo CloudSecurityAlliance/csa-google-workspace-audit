@@ -148,6 +148,14 @@ def main() -> int:
         for s in held:
             fh.write(f"#   HELD: {s}\n")
 
+        changes = [(r["method_id"], sorted(APPROVED & set(r["scopes"].split())))
+                   for r in allrows if r["class"] == "MUTATING"]
+        changes = [(m, scopes) for m, scopes in changes if scopes]
+        fh.write(f"\n# --- NOT STOPPED BY THIS LIST: {len(changes)} calls that change something and accept a scope above ---\n")
+        fh.write("# From Google's documents, not tried. The client leaves them out; Google may not refuse them (ADR-002).\n")
+        for m, scopes in changes:
+            fh.write(f"#   CHANGES: {m}  <- {', '.join(s.rsplit('/', 1)[-1] for s in scopes)}\n")
+
         fh.write("\n# --- COMMA-JOINED (minimal cover only) ---\n")
         fh.write("# " + ",".join(s for s, _ in cover) + "\n")
 

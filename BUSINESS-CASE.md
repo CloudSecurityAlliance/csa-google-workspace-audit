@@ -12,7 +12,7 @@ art is GAM, a command-line tool: capable, and the wrong shape for an agent, beca
 human driving it and grants whatever the admin already has.
 
 This project makes the tenant answerable by an agent, and does it **read-only by construction** —
-which is the part that makes it safe enough to point at a credential that can read every mailbox in
+which is the part that makes it safe enough to point at a credential that can read every file in
 CSA.
 
 **Benefit categories:** Required / Compliance (primary) · Synergy (primary) · Research / Exploration
@@ -46,15 +46,16 @@ not anyone runs this code.
 ## The security component is the product, not packaging
 
 Every alternative above answers questions by holding an admin credential with full authority. This
-project holds one too — a service account with domain-wide delegation, which can read every mailbox
-and every file in the tenant.
+project holds one too — a service account with domain-wide delegation, which can read every file in
+the tenant, and would read every mailbox if `gmail.readonly` were added.
 
 The difference is what constrains it:
 
-- **395 mutating methods are absent from the client**, not gated in it. No write path to disable.
+- **393 mutating methods are absent from the client**, not gated in it. No write path to disable.
 - **Read-only is enforced on Google's side**, in a domain-wide-delegation scope allowlist that only a
   Workspace super admin can edit. Google refuses to mint a token for an unlisted scope, so a client
-  rewritten to request `gmail.modify` gets nothing back.
+  rewritten to request `gmail.modify` gets nothing back. A few changes slip past it
+  ([ADR-002](DECISIONS-ADR/ADR-002.md)).
 - **The scopes are chosen against what they grant, not what they are named.** `gmail.readonly` is
   deferred because it reads every message body in every mailbox, when the actual requirement —
   envelope metadata — needs no Gmail scope at all.

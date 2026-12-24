@@ -21,13 +21,13 @@ https://www.googleapis.com/auth/admin.datatransfer.readonly    # covers 4 method
 https://www.googleapis.com/auth/admin.directory.device.chromeos.readonly    # covers 4 methods
 https://www.googleapis.com/auth/admin.directory.domain.readonly    # covers 4 methods
 https://www.googleapis.com/auth/admin.directory.user.readonly    # covers 4 methods
+https://www.googleapis.com/auth/chrome.management.policy.readonly    # covers 4 methods
 https://www.googleapis.com/auth/chrome.management.profiles.readonly    # covers 4 methods
 https://www.googleapis.com/auth/script.projects.readonly    # covers 4 methods
 https://www.googleapis.com/auth/admin.reports.usage.readonly    # covers 3 methods
 https://www.googleapis.com/auth/admin.directory.device.mobile.readonly    # covers 2 methods
 https://www.googleapis.com/auth/admin.directory.orgunit.readonly    # covers 2 methods
 https://www.googleapis.com/auth/admin.directory.userschema.readonly    # covers 2 methods
-https://www.googleapis.com/auth/chrome.management.policy.readonly    # covers 2 methods
 https://www.googleapis.com/auth/cloud-identity.allowlisteddomains.readonly    # covers 2 methods
 https://www.googleapis.com/auth/cloud-identity.policies.readonly    # covers 2 methods
 https://www.googleapis.com/auth/script.deployments.readonly    # covers 2 methods
@@ -143,5 +143,31 @@ https://www.googleapis.com/auth/drive.apps.readonly    # covers 1 methods
 #   HELD: https://www.googleapis.com/auth/chrome.management.browsers.readonly
 #   HELD: https://www.googleapis.com/auth/chrome.management.enrollmenttokens.readonly
 
+# --- NOT STOPPED BY THIS LIST: 23 calls that change something and accept a scope above ---
+# From Google's documents, not tried. The client leaves them out; Google may not refuse them (ADR-002).
+#   CHANGES: admin.channels.stop  <- admin.directory.user.readonly
+#   CHANGES: directory.users.aliases.watch  <- admin.directory.user.readonly
+#   CHANGES: directory.users.watch  <- admin.directory.user.readonly
+#   CHANGES: admin.channels.stop  <- admin.reports.audit.readonly
+#   CHANGES: reports.activities.watch  <- admin.reports.audit.readonly
+#   CHANGES: calendar.acl.watch  <- calendar.acls.readonly
+#   CHANGES: calendar.calendarList.watch  <- calendar.readonly
+#   CHANGES: calendar.channels.stop  <- calendar.acls.readonly, calendar.readonly
+#   CHANGES: calendar.events.watch  <- calendar.readonly
+#   CHANGES: calendar.settings.watch  <- calendar.readonly
+#   CHANGES: chromemanagement.customers.telemetry.notificationConfigs.create  <- chrome.management.telemetry.readonly
+#   CHANGES: chromemanagement.customers.telemetry.notificationConfigs.delete  <- chrome.management.telemetry.readonly
+#   CHANGES: drive.changes.watch  <- drive.readonly
+#   CHANGES: drive.channels.stop  <- drive.readonly
+#   CHANGES: drive.files.watch  <- drive.readonly
+#   CHANGES: forms.forms.watches.create  <- drive.readonly
+#   CHANGES: forms.forms.watches.delete  <- drive.readonly
+#   CHANGES: forms.forms.watches.renew  <- drive.readonly
+#   CHANGES: slides.presentations.batchUpdate  <- drive.readonly
+#   CHANGES: workspaceevents.subscriptions.create  <- drive.readonly, meetings.space.readonly
+#   CHANGES: workspaceevents.subscriptions.delete  <- drive.readonly, meetings.space.readonly
+#   CHANGES: workspaceevents.subscriptions.patch  <- drive.readonly, meetings.space.readonly
+#   CHANGES: workspaceevents.subscriptions.reactivate  <- drive.readonly, meetings.space.readonly
+
 # --- COMMA-JOINED (minimal cover only) ---
-# https://www.googleapis.com/auth/drive.readonly,https://www.googleapis.com/auth/chrome.management.reports.readonly,https://www.googleapis.com/auth/meetings.space.readonly,https://www.googleapis.com/auth/cloud-identity.groups.readonly,https://www.googleapis.com/auth/calendar.readonly,https://www.googleapis.com/auth/ediscovery.readonly,https://www.googleapis.com/auth/cloud-identity.inboundsso.readonly,https://www.googleapis.com/auth/admin.directory.group.readonly,https://www.googleapis.com/auth/admin.directory.resource.calendar.readonly,https://www.googleapis.com/auth/chrome.management.appdetails.readonly,https://www.googleapis.com/auth/chrome.management.telemetry.readonly,https://www.googleapis.com/auth/cloud-identity.devices.readonly,https://www.googleapis.com/auth/admin.chrome.printers.readonly,https://www.googleapis.com/auth/admin.directory.rolemanagement.readonly,https://www.googleapis.com/auth/chrome.management.securityinsights.readonly,https://www.googleapis.com/auth/admin.datatransfer.readonly,https://www.googleapis.com/auth/admin.directory.device.chromeos.readonly,https://www.googleapis.com/auth/admin.directory.domain.readonly,https://www.googleapis.com/auth/admin.directory.user.readonly,https://www.googleapis.com/auth/chrome.management.profiles.readonly,https://www.googleapis.com/auth/script.projects.readonly,https://www.googleapis.com/auth/admin.reports.usage.readonly,https://www.googleapis.com/auth/admin.directory.device.mobile.readonly,https://www.googleapis.com/auth/admin.directory.orgunit.readonly,https://www.googleapis.com/auth/admin.directory.userschema.readonly,https://www.googleapis.com/auth/chrome.management.policy.readonly,https://www.googleapis.com/auth/cloud-identity.allowlisteddomains.readonly,https://www.googleapis.com/auth/cloud-identity.policies.readonly,https://www.googleapis.com/auth/script.deployments.readonly,https://www.googleapis.com/auth/admin.directory.customer.readonly,https://www.googleapis.com/auth/admin.reports.audit.readonly,https://www.googleapis.com/auth/calendar.acls.readonly,https://www.googleapis.com/auth/drive.activity.readonly,https://www.googleapis.com/auth/drive.apps.readonly
+# https://www.googleapis.com/auth/drive.readonly,https://www.googleapis.com/auth/chrome.management.reports.readonly,https://www.googleapis.com/auth/meetings.space.readonly,https://www.googleapis.com/auth/cloud-identity.groups.readonly,https://www.googleapis.com/auth/calendar.readonly,https://www.googleapis.com/auth/ediscovery.readonly,https://www.googleapis.com/auth/cloud-identity.inboundsso.readonly,https://www.googleapis.com/auth/admin.directory.group.readonly,https://www.googleapis.com/auth/admin.directory.resource.calendar.readonly,https://www.googleapis.com/auth/chrome.management.appdetails.readonly,https://www.googleapis.com/auth/chrome.management.telemetry.readonly,https://www.googleapis.com/auth/cloud-identity.devices.readonly,https://www.googleapis.com/auth/admin.chrome.printers.readonly,https://www.googleapis.com/auth/admin.directory.rolemanagement.readonly,https://www.googleapis.com/auth/chrome.management.securityinsights.readonly,https://www.googleapis.com/auth/admin.datatransfer.readonly,https://www.googleapis.com/auth/admin.directory.device.chromeos.readonly,https://www.googleapis.com/auth/admin.directory.domain.readonly,https://www.googleapis.com/auth/admin.directory.user.readonly,https://www.googleapis.com/auth/chrome.management.policy.readonly,https://www.googleapis.com/auth/chrome.management.profiles.readonly,https://www.googleapis.com/auth/script.projects.readonly,https://www.googleapis.com/auth/admin.reports.usage.readonly,https://www.googleapis.com/auth/admin.directory.device.mobile.readonly,https://www.googleapis.com/auth/admin.directory.orgunit.readonly,https://www.googleapis.com/auth/admin.directory.userschema.readonly,https://www.googleapis.com/auth/cloud-identity.allowlisteddomains.readonly,https://www.googleapis.com/auth/cloud-identity.policies.readonly,https://www.googleapis.com/auth/script.deployments.readonly,https://www.googleapis.com/auth/admin.directory.customer.readonly,https://www.googleapis.com/auth/admin.reports.audit.readonly,https://www.googleapis.com/auth/calendar.acls.readonly,https://www.googleapis.com/auth/drive.activity.readonly,https://www.googleapis.com/auth/drive.apps.readonly

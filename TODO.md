@@ -8,8 +8,8 @@ Created 2026-09-16.
 ## Repo standards
 
 - [ ] **Apply [`PUBLIC-GITHUB-REPO-STANDARDS.md`](https://github.com/CloudSecurityAlliance-Internal/CINO-Engineering/blob/main/PUBLIC-GITHUB-REPO-STANDARDS.md).**
-  This repository went public on 2026-09-15 with none of it configured: no branch protection, no
-  required CI gates. Its only workflow is the weekly API document check, whose actions are pinned by SHA.
+  This repository went public on 2026-09-15 with none of it configured: no branch protection and
+  no required checks. Since 2026-12-24 CI checks that the generated files and the counts in the documents are current.
 - [ ] **Decide vendored versus fetched Discovery snapshots.** ~5 MB of Google's own specs live in
   `specs/`. They are upstream artifacts and they drift. Wants an ADR either way.
 
@@ -30,7 +30,7 @@ Created 2026-09-16.
 
 - [ ] **Waiting for a basic MCP Factory for third-party APIs** before building:
   [`WAITING-FOR.md`](WAITING-FOR.md) WF-001. Implementing the methods (the next item) waits with it.
-- [ ] **Implement the 264 methods reachable with a `.readonly` scope.** None are built. Ordering and
+- [ ] **Implement the 266 methods reachable with a `.readonly` scope.** None are built. Ordering and
   rationale in [`GOALS.md`](GOALS.md).
 - [ ] **Probe the 9 read methods for which Discovery declares no scope.** Probe before assuming either way.
 - [ ] **Decide the 52 case-by-case methods** — reads that require a write-capable scope. 24 are Cloud
