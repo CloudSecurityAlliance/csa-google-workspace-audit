@@ -11,7 +11,8 @@ same spine as its four predecessors: `Backend (Protocol) → PolicyBackend → C
 
 A CSA administrator can ask *who exists, who is privileged, what is shared with whom, who can read
 whose mail, and what happened* — and get an answer from a tool that **cannot** do anything else,
-where "cannot" is guaranteed by Google rather than by this codebase.
+where "cannot" is guaranteed by Google rather than by this codebase, as far as Google's permissions go
+([ADR-002](DECISIONS-ADR/ADR-002.md) names the gaps).
 
 ## The difference that sets everything else
 
@@ -20,7 +21,8 @@ ACLs, so the capability layer is a ceiling *below* what Google already permits �
 failed open, the blast radius is still one user's own access.
 
 This server uses a **service account with domain-wide delegation**. There is no ceiling underneath
-it: it can read every mailbox and every file in the tenant. The service-account key is a bearer
+it: it can read every file in the tenant, and would read
+every mailbox if a Gmail scope were added ([ADR-001](DECISIONS-ADR/ADR-001.md)). The service-account key is a bearer
 credential — possession alone mints tokens.
 
 So read-only is enforced **twice, by two different parties**:

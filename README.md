@@ -52,8 +52,8 @@ its own snapshot"* — and left it here.
 **It differs from all four predecessors in one way that changes everything.** They authenticate
 as the operating user, so every call runs under that user's own ACLs and the capability layer is
 a ceiling *below* what Google already permits. This server uses a **service account with
-domain-wide delegation**, which has no such ceiling: it can read every mailbox and every file in
-the tenant. There is nothing underneath it.
+domain-wide delegation**, which has no such ceiling: it can read every file in the tenant, and would read
+every mailbox if a Gmail scope were added ([ADR-001](DECISIONS-ADR/ADR-001.md)). There is nothing underneath it.
 
 So read-only is enforced **twice, in two different places, by two different parties**:
 

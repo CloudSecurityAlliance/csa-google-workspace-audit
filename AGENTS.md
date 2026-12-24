@@ -11,7 +11,8 @@ admin credential**.
 
 The four predecessors authenticate as the operating user, so Google enforces a ceiling and the
 capability layer is defence in depth. This one uses a **service account with domain-wide
-delegation**. There is no ceiling: it can read every mailbox and every file in the tenant, and the
+delegation**. There is no ceiling: it can read every file in the tenant, and would read
+every mailbox if a Gmail scope were added ([ADR-001](DECISIONS-ADR/ADR-001.md)). The
 key is a bearer credential — possession alone mints tokens.
 
 **Read [`GOALS.md`](GOALS.md) before changing anything.** The short version is below.
