@@ -32,6 +32,13 @@ READ_VERBS = re.compile(
     r"aggregate|find|view|.*[Rr]eport)$"
 )
 
+# Reads whose name and HTTP verb both look like a change. Named one by one: `resolve` can't go in
+# the pattern above, because `drive.accessproposals.resolve` grants access.
+READS_BY_NAME = {
+    "chromepolicy.customers.policies.resolve",
+    "chromepolicy.customers.policies.groups.listGroupPriorityOrdering",
+}
+
 
 def walk(node: dict, api: str, ver: str, out: list, trail: tuple = ()) -> None:
     """Recurse the Discovery resource tree, emitting one row per method."""
@@ -46,7 +53,7 @@ def walk(node: dict, api: str, ver: str, out: list, trail: tuple = ()) -> None:
         # Classification. The load-bearing question is not "is this a GET" but
         # "can this be reached while holding only a read-only scope" — that is what
         # the domain-wide-delegation allowlist actually constrains.
-        looks_read = http == "GET" or bool(READ_VERBS.search(mid))
+        looks_read = http == "GET" or bool(READ_VERBS.search(mid)) or mid in READS_BY_NAME
         if looks_read and ro:
             cls = "READ_SAFE"          # reachable with a .readonly scope
         elif looks_read and not scopes:

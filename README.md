@@ -12,20 +12,23 @@ Not affiliated with or endorsed by Google. Google and Google Workspace are trade
 
 ## Scope
 
-**720 methods across 26 Workspace APIs.** 395 of them mutate and **will never be implemented**.
+**720 methods across 26 Workspace APIs.** 393 of them mutate and **will never be implemented**.
 
 | Class | Methods | Disposition |
 |---|---:|---|
-| Reachable with a `.readonly` scope | 264 | Implement |
+| Reachable with a `.readonly` scope | 266 | Implement |
 | A read that needs a write-capable scope | 52 | Decide per case; 24 are Cloud Search, excluded |
 | No scope declared in Discovery | 9 | Probe first |
-| Mutating | 395 | **Never implement** |
+| Mutating | 393 | **Never implement** |
 
 Full per-API table and tiers: [`analysis/API-SURFACE.md`](analysis/API-SURFACE.md).
 
 **The phase-1 allowlist is 34 scopes, every one of them `.readonly`.** `gmail.readonly` is
 deliberately not among them ([ADR-001](DECISIONS-ADR/ADR-001.md)) — it reads every message body
 in every mailbox, and mail flow does not need it.
+
+A `.readonly` scope does not stop everything. Google's documents list **23 calls that change something** and accept a scope
+on the list, mostly to set up notifications ([ADR-002](DECISIONS-ADR/ADR-002.md)). This client will not contain them.
 
 ## Why this exists
 
@@ -58,7 +61,7 @@ So read-only is enforced **twice, in two different places, by two different part
    sufficient*: it is code, and anyone who can edit the code can remove it. Including an AI.
 2. **On Google's side** — the domain-wide-delegation scope allowlist, editable only by a
    Workspace super admin. Google refuses to mint a token for an unlisted scope, so a client
-   rewritten to request `gmail.modify` gets nothing back.
+   rewritten to request `gmail.modify` gets nothing back. It does not stop everything: see the 23 calls above.
 
 The second is the real control. The first exists so that a library embedder gets the same
 guarantee an MCP client does, and so that failures are legible rather than 403s.

@@ -138,6 +138,17 @@ def main() -> int:
             f"expected an allowlist-size claim in each of the 3 documents, found {found_allowlist}"
         )
 
+    # --- calls that change something and accept an allowlisted scope (ADR-002)
+    changes = sum(ln.startswith("#   CHANGES: ") for ln in
+                  (ROOT / "analysis" / "dwd-scope-allowlist.txt").read_text().splitlines())
+    found_changes = 0
+    for doc in ("README.md", "GOALS.md", "SECURITY.md", "DECISIONS-ADR/ADR-002.md"):
+        for m in re.finditer(r"\*\*(\d+)\s+calls\s+that\s+change\s+something\*\*", read(doc)):
+            found_changes += 1
+            eq(f"{doc} calls that change something", int(m.group(1)), changes)
+    if found_changes != 4:
+        fails.append(f"expected the changing-calls claim once in each of 4 documents, found {found_changes}")
+
     # --- distinct-scope catalogue size, claimed separately from the allowlist
     n_scopes = sum(1 for _ in csv.DictReader((ROOT / "analysis" / "scope-catalogue.csv").open()))
     found_cat = 0

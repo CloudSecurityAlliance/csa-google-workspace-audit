@@ -17,7 +17,7 @@ The owner and the check-back date are the AI's choices, not Kurt's.
 ## WF-001: A basic MCP Factory for third-party APIs
 
 - **Category:** dependency (another project has to ship).
-- **What is blocked:** the build: implementing the 264 methods reachable with a `.readonly` scope (see
+- **What is blocked:** the build: implementing the 266 methods reachable with a `.readonly` scope (see
   [`TODO.md`](TODO.md), *Build*). The research that is already here (the Discovery snapshots, the operation
   inventory, the scope allowlist) is not blocked, and the drift checks under *Drift* can continue during the wait.
 - **Why waiting:** the MCP Factory is CSA's reusable process for taking a third-party API to a tested library and
@@ -31,7 +31,7 @@ The owner and the check-back date are the AI's choices, not Kurt's.
 - **Next action:** run this repository through the factory, starting where its research phase overlaps what is
   already here: `analysis/API-SURFACE.md` is a finished API survey and scoping triage, so the factory's first phase
   should mostly confirm it rather than redo it (the AI's expectation).
-- **Not changed by this wait:** the rules in [`CLAUDE.md`](CLAUDE.md) and [`GOALS.md`](GOALS.md). No mutating
+- **Not changed by this wait:** the rules in [`AGENTS.md`](AGENTS.md) and [`GOALS.md`](GOALS.md). No mutating
   method, no scope without an ADR, and the domain-wide-delegation allowlist as the real control all hold whatever the
   factory produces.
 - **Outcome:** still open.

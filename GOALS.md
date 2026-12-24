@@ -31,6 +31,9 @@ So read-only is enforced **twice, by two different parties**:
    super admin. Google refuses to mint a token for an unlisted scope, so a client rewritten to
    request `gmail.modify` gets nothing back.
 
+Google's side has a gap: **23 calls that change something** accept a scope on the list, mostly to set up notifications
+([ADR-002](DECISIONS-ADR/ADR-002.md)). For those, only the first control holds.
+
 **The second is the real control, and the allowlist is therefore the security artifact of this
 project.** The first exists so a library embedder gets the same guarantee an MCP client does, and so
 failures are legible rather than bare 403s.
@@ -41,9 +44,9 @@ Everything below follows from that.
 
 | Goal | Success metric |
 |---|---|
-| **Read-only by construction, not by policy** | The 395 mutating methods are absent from the client, not gated in it. There is no write path to disable, no gate to misconfigure, and no wrapper to bypass |
+| **Read-only by construction, not by policy** | The 393 mutating methods are absent from the client, not gated in it. There is no write path to disable, no gate to misconfigure, and no wrapper to bypass |
 | **The allowlist stays minimal and justified** | Every scope on the phase-1 allowlist is `.readonly` and has a recorded reason. 34 today. A scope is added by ADR or not at all |
-| **Implement the 264 reachable methods** | The methods reachable with a `.readonly` scope, as classified in [`analysis/API-SURFACE.md`](analysis/API-SURFACE.md). None are built yet |
+| **Implement the 266 reachable methods** | The methods reachable with a `.readonly` scope, as classified in [`analysis/API-SURFACE.md`](analysis/API-SURFACE.md). None are built yet |
 | **Probe the 9 reads with no declared scope** | Discovery declares no scope for nine read methods. Probe before assuming either way |
 | **A second pair of eyes on the allowlist** | The allowlist is a Workspace super-admin change and a single reviewer is the wrong number for it |
 
@@ -74,7 +77,7 @@ Everything below follows from that.
 
 Named so they are decisions rather than drift.
 
-- **The 395 mutating methods. Ever.** Not gated, not off-by-default, not behind a profile — absent.
+- **The 393 mutating methods. Ever.** Not gated, not off-by-default, not behind a profile — absent.
 - **`gmail.readonly` in phase 1** ([ADR-001](DECISIONS-ADR/ADR-001.md)). It reads every message body
   in every mailbox, and the stated mail requirement — envelope metadata, the equivalent of Email Log
   Search — needs only `admin.reports.audit.readonly`, with no Gmail scope and no impersonation.

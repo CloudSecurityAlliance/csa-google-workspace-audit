@@ -51,7 +51,7 @@ and every file in the tenant.
 
 The difference is what constrains it:
 
-- **395 mutating methods are absent from the client**, not gated in it. No write path to disable.
+- **393 mutating methods are absent from the client**, not gated in it. No write path to disable.
 - **Read-only is enforced on Google's side**, in a domain-wide-delegation scope allowlist that only a
   Workspace super admin can edit. Google refuses to mint a token for an unlisted scope, so a client
   rewritten to request `gmail.modify` gets nothing back.
